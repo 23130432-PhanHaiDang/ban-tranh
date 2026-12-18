@@ -8,15 +8,23 @@
 .header {
   border-bottom: 1px solid #e5e7eb;
   background: #fff;
+<<<<<<< HEAD
   padding: 14px 0 0;
   position: sticky;
   top: 0;
   z-index: 10;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+=======
+  padding: 12px 0;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+>>>>>>> origin/main
 }
 
 .header-inner {
   display: flex;
+<<<<<<< HEAD
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
@@ -94,11 +102,47 @@
 
 .header-actions {
   order: 3;
+=======
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 18px;
+  color: #111827;
+}
+
+.nav-links {
+  display: flex;
+  gap: 16px;
+  font-size: 14px;
+  color: #4b5563;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: #111827;
+  font-weight: 500;
+}
+
+.header-right {
+>>>>>>> origin/main
   display: flex;
   align-items: center;
   gap: 8px;
 }
 
+<<<<<<< HEAD
 /* Hàng 2: menu danh mục, chiếm trọn chiều ngang */
 .nav-links {
   order: 4;
@@ -132,6 +176,34 @@
 .btn-outline {
   height: 40px;
   padding: 0 14px;
+=======
+.search-box {
+  display: flex;
+  gap: 4px;
+}
+
+.search-box input {
+  padding: 6px 10px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 13px;
+  outline: none;
+  width: 150px;
+}
+
+.search-box button {
+  padding: 6px 12px;
+  background: #1f2937;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.btn-outline {
+  padding: 6px 12px;
+>>>>>>> origin/main
   background: #fff;
   border: 1px solid #d1d5db;
   border-radius: 6px;
@@ -139,9 +211,13 @@
   cursor: pointer;
   display: flex;
   align-items: center;
+<<<<<<< HEAD
   justify-content: center;
   gap: 6px;
   white-space: nowrap;
+=======
+  gap: 6px;
+>>>>>>> origin/main
 }
 
 .btn-outline:hover {
@@ -157,6 +233,7 @@
   border-radius: 999px;
 }
 
+<<<<<<< HEAD
 @media (max-width: 768px) {
   .header-actions {
     order: 2;
@@ -182,6 +259,8 @@
   }
 }
 
+=======
+>>>>>>> origin/main
 /* Main Content */
 .main-content {
   padding-top: 28px;
@@ -539,6 +618,7 @@
 .checkout-form input:focus,
 .checkout-form textarea:focus {
   border-color: #111827;
+<<<<<<< HEAD
 }
 
 /* Layout */
@@ -639,4 +719,6 @@
     grid-template-columns: 1fr;
     gap: 28px;
   }
+=======
+>>>>>>> origin/main
 }

@@ -3,8 +3,11 @@ import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
 import type { RootState } from '../Store';
 import { clearCart, removeFromCart, updateQuantity } from '../Store/slice/cartSlice';
+<<<<<<< HEAD
 import { api } from '../api/client';
 import type { NewOrder, Order } from '../types/order';
+=======
+>>>>>>> origin/main
 
 export default function CartPage() {
     const dispatch = useDispatch();
@@ -15,17 +18,25 @@ export default function CartPage() {
     const [phone, setPhone] = useState('');
     const [address, setAddress] = useState('');
     const [orderSuccess, setOrderSuccess] = useState(false);
+<<<<<<< HEAD
     const [submitting, setSubmitting] = useState(false);
     const [submitError, setSubmitError] = useState<string | null>(null);
 
     const totalAmount = cartItems.reduce((sum, item) => sum + item.price * item.quantity, 0);
 
     const handleCheckout = async (e: FormEvent) => {
+=======
+
+    const totalAmount = cartItems.reduce((sum, item) => sum + item.price * item.quantity, 0);
+
+    const handleCheckout = (e: FormEvent) => {
+>>>>>>> origin/main
         e.preventDefault();
         if (!customerName.trim() || !phone.trim() || !address.trim()) {
             alert('Vui lòng điền đầy đủ thông tin giao hàng!');
             return;
         }
+<<<<<<< HEAD
 
         const newOrder: NewOrder = {
             customerName: customerName.trim(),
@@ -53,6 +64,10 @@ export default function CartPage() {
         } finally {
             setSubmitting(false);
         }
+=======
+        dispatch(clearCart());
+        setOrderSuccess(true);
+>>>>>>> origin/main
     };
 
     // Màn hình khi đặt hàng thành công
@@ -156,9 +171,14 @@ export default function CartPage() {
                             value={address}
                             onChange={(e) => setAddress(e.target.value)}
                         />
+<<<<<<< HEAD
                         {submitError && <p style={{ color: '#dc2626', fontSize: 14 }}>{submitError}</p>}
                         <button type="submit" className="btn-primary" style={{ width: '100%' }} disabled={submitting}>
                             {submitting ? 'Đang gửi đơn...' : 'Đặt hàng ngay'}
+=======
+                        <button type="submit" className="btn-primary" style={{ width: '100%' }}>
+                            Đặt hàng ngay
+>>>>>>> origin/main
                         </button>
                     </div>
                 </form>

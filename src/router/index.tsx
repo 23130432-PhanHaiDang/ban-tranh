@@ -3,13 +3,19 @@ import HomePage from '../pages/HomePage';
 import PaintingsPage from '../pages/PaintingsPage';
 import PaintingsDetailPage from '../pages/PaintingsDetailPage';
 import CartPage from '../pages/CartPage';
+<<<<<<< HEAD
 import OrdersPage from '../pages/OrdersPage';
 import Layout from './Layout';
+=======
+>>>>>>> origin/main
 
 export default function AppRouter() {
     return (
         <Routes>
+<<<<<<< HEAD
             <Route element={<Layout />}>
+=======
+>>>>>>> origin/main
             {/* Trang chủ */}
             <Route path="/" element={<HomePage/>}/>
 
@@ -22,10 +28,15 @@ export default function AppRouter() {
             <Route path="/tranh/:id" element={<PaintingsDetailPage />} />
 
             <Route path="/gio-hang" element={<CartPage />} />
+<<<<<<< HEAD
             <Route path="/don-hang" element={<OrdersPage />} />
             <Route path="/dang-nhap" element={<div className="container main-content"><h2>Đăng nhập</h2></div>} />
             <Route path="*" element={<div className="container main-content"><h2>404 - Không tìm thấy trang</h2></div>} />
             </Route>
+=======
+            <Route path="/dang-nhap" element={<div className="container main-content"><h2>Đăng nhập</h2></div>} />
+            <Route path="*" element={<div className="container main-content"><h2>404 - Không tìm thấy trang</h2></div>} />
+>>>>>>> origin/main
         </Routes>
     );
 }
