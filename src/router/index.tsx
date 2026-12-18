@@ -1,5 +1,6 @@
 import {Routes, Route} from 'react-router-dom';
 import HomePage from '../pages/HomePage';
+import PaintingsPage from '../pages/PaintingsPage';
 
 export default function AppRouter() {
     return (
@@ -7,20 +8,16 @@ export default function AppRouter() {
             {/* Trang chủ */}
             <Route path="/" element={<HomePage/>}/>
 
-            {/* Các trang khác (tạm thời hiển thị text để test chuyển trang) */}
-            <Route path="/tat-ca" element={<div className="container main-content"><h2>Trang Tất cả tranh</h2></div>}/>
-            <Route path="/phong-canh"
-                   element={<div className="container main-content"><h2>Tranh Phong cảnh</h2></div>}/>
-            <Route path="/chan-dung" element={<div className="container main-content"><h2>Tranh Chân dung</h2></div>}/>
-            <Route path="/truu-tuong"
-                   element={<div className="container main-content"><h2>Tranh Trừu tượng</h2></div>}/>
-            <Route path="/tinh-vat" element={<div className="container main-content"><h2>Tranh Tĩnh vật</h2></div>}/>
-            <Route path="/gio-hang" element={<div className="container main-content"><h2>Giỏ hàng của bạn</h2></div>}/>
-            <Route path="/dang-nhap" element={<div className="container main-content"><h2>Đăng nhập</h2></div>}/>
+            {/* Dùng chung 1 component PaintingsPage cho Tất cả tranh và 4 danh mục */}
+            <Route path="/tat-ca" element={<PaintingsPage title="Tất cả tranh" />} />
+            <Route path="/phong-canh" element={<PaintingsPage category="phong-canh" title="Tranh Phong cảnh" />} />
+            <Route path="/chan-dung" element={<PaintingsPage category="chan-dung" title="Tranh Chân dung" />} />
+            <Route path="/truu-tuong" element={<PaintingsPage category="truu-tuong" title="Tranh Trừu tượng" />} />
+            <Route path="/tinh-vat" element={<PaintingsPage category="tinh-vat" title="Tranh Tĩnh vật" />} />
 
-            {/* Trang báo lỗi nếu gõ sai link */}
-            <Route path="*"
-                   element={<div className="container main-content"><h2>404 - Không tìm thấy trang</h2></div>}/>
+            <Route path="/gio-hang" element={<div className="container main-content"><h2>Giỏ hàng của bạn</h2></div>} />
+            <Route path="/dang-nhap" element={<div className="container main-content"><h2>Đăng nhập</h2></div>} />
+            <Route path="*" element={<div className="container main-content"><h2>404 - Không tìm thấy trang</h2></div>} />
         </Routes>
     );
 }

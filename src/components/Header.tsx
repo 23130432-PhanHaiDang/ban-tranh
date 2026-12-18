@@ -1,7 +1,18 @@
-import { Link, NavLink, useNavigate } from 'react-router-dom';
+import {Link, NavLink, useNavigate} from 'react-router-dom';
+import {useState} from 'react';
 
 export default function Header() {
     const navigate = useNavigate();
+    const [keyword, setKeyword] = useState('');
+
+    const handleSearch = (e: React.FormEvent) => {
+        e.preventDefault();
+        if (keyword.trim()) {
+            navigate(`/tat-ca?search=${encodeURIComponent(keyword.trim())}`);
+        } else {
+            navigate('/tat-ca');
+        }
+    };
 
     return (
         <header className="header">
@@ -24,10 +35,12 @@ export default function Header() {
 
                 {/* Tìm kiếm + Giỏ hàng + Đăng nhập */}
                 <div className="header-right">
-                    <div className="search-box">
-                        <input type="text" placeholder="Tìm tranh..." />
+                    <form className="search-box" onSubmit={handleSearch}>
+                        <input type="text" placeholder="Tìm tranh..." value={keyword}
+                               onChange={(e) => setKeyword(e.target.value)}
+                        />
                         <button type="button">Tìm</button>
-                    </div>
+                    </form>
                     <button className="btn-outline" onClick={() => navigate('/gio-hang')}>
                         🛒 Giỏ hàng <span className="badge">1</span>
                     </button>
