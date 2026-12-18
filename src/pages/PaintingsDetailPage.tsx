@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { paintings } from '../data/paintings';
+import { useDispatch } from 'react-redux';
+import { addToCart } from '../Store/slice/cartSlice';
 
 export default function PaintingDetailPage() {
     const { id } = useParams<{ id: string }>();
@@ -9,8 +11,11 @@ export default function PaintingDetailPage() {
     const [quantity, setQuantity] = useState(1);
     const [addedMessage, setAddedMessage] = useState(false);
 
+    const dispatch = useDispatch();
+
     // Tìm bức tranh theo id trên đường dẫn
     const painting = paintings.find((item) => item.id === Number(id));
+
 
     // Khi bấm sang tranh liên quan khác, tự động cuộn lên đầu và reset số lượng
     useEffect(() => {
@@ -37,7 +42,17 @@ export default function PaintingDetailPage() {
         .slice(0, 4);
 
     const handleAddToCart = () => {
-        // (Sau này khi gắn Redux vào thì gọi dispatch(addToCart(...)) tại đây)
+        if (!painting) return;
+        dispatch(
+            addToCart({
+                id: painting.id,
+                title: painting.title,
+                price: painting.price,
+                image: painting.image,
+                artist: painting.artist,
+                quantity,
+            })
+        );
         setAddedMessage(true);
         setTimeout(() => setAddedMessage(false), 2500);
     };

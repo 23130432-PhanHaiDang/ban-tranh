@@ -1,9 +1,15 @@
 import {Link, NavLink, useNavigate} from 'react-router-dom';
 import {useState} from 'react';
+import { useSelector } from 'react-redux';
+import type { RootState } from '../Store';
+
+
 
 export default function Header() {
     const navigate = useNavigate();
     const [keyword, setKeyword] = useState('');
+    const cartItems = useSelector((state: RootState) => state.cart.items);
+    const totalQuantity = cartItems.reduce((sum, item) => sum + item.quantity, 0);
 
     const handleSearch = (e: React.FormEvent) => {
         e.preventDefault();
@@ -39,10 +45,10 @@ export default function Header() {
                         <input type="text" placeholder="Tìm tranh..." value={keyword}
                                onChange={(e) => setKeyword(e.target.value)}
                         />
-                        <button type="button">Tìm</button>
+                        <button type="submit">Tìm</button>
                     </form>
                     <button className="btn-outline" onClick={() => navigate('/gio-hang')}>
-                        🛒 Giỏ hàng <span className="badge">1</span>
+                        🛒 Giỏ hàng <span className="badge">{totalQuantity}</span>
                     </button>
                     <button className="btn-outline" onClick={() => navigate('/dang-nhap')}>
                         Đăng nhập

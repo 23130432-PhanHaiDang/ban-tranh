@@ -2,6 +2,7 @@ import {Routes, Route} from 'react-router-dom';
 import HomePage from '../pages/HomePage';
 import PaintingsPage from '../pages/PaintingsPage';
 import PaintingsDetailPage from '../pages/PaintingsDetailPage';
+import CartPage from '../pages/CartPage';
 
 export default function AppRouter() {
     return (
@@ -17,7 +18,7 @@ export default function AppRouter() {
             <Route path="/tinh-vat" element={<PaintingsPage category="tinh-vat" title="Tranh Tĩnh vật" />} />
             <Route path="/tranh/:id" element={<PaintingsDetailPage />} />
 
-            <Route path="/gio-hang" element={<div className="container main-content"><h2>Giỏ hàng của bạn</h2></div>} />
+            <Route path="/gio-hang" element={<CartPage />} />
             <Route path="/dang-nhap" element={<div className="container main-content"><h2>Đăng nhập</h2></div>} />
             <Route path="*" element={<div className="container main-content"><h2>404 - Không tìm thấy trang</h2></div>} />
         </Routes>
