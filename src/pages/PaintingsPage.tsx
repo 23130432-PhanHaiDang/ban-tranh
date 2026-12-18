@@ -1,11 +1,7 @@
 import {useState} from 'react';
 import {useNavigate, useSearchParams} from 'react-router-dom';
-<<<<<<< HEAD
 import {useAxios} from '../hooks/useAxios';
 import type {Painting} from '../types/painting';
-=======
-import {paintings} from '../data/paintings';
->>>>>>> origin/main
 
 interface PaintingsPageProps {
     category?: string;
@@ -17,13 +13,10 @@ export default function PaintingsPage({category, title = 'Tất cả tranh'}: Pa
     const [sortOrder, setSortOrder] = useState<'default' | 'asc' | 'desc'>('default');
     const [searchParams, setSearchParams] = useSearchParams();
 
-<<<<<<< HEAD
     // Lấy dữ liệu từ json-server
     const {data, loading, error, refetch} = useAxios<Painting[]>('/paintings');
     const paintings = data ?? [];
 
-=======
->>>>>>> origin/main
     // Lấy từ khóa ?search=... trên thanh địa chỉ (nếu có)
     const searchQuery = searchParams.get('search') || '';
 
@@ -43,7 +36,6 @@ export default function PaintingsPage({category, title = 'Tất cả tranh'}: Pa
         return 0;
     });
 
-<<<<<<< HEAD
     if (loading) {
         return (
             <main className="container main-content empty-state">
@@ -63,8 +55,6 @@ export default function PaintingsPage({category, title = 'Tất cả tranh'}: Pa
         );
     }
 
-=======
->>>>>>> origin/main
     return (
         <main className="container main-content">
             {/* Tiêu đề trang + Bộ lọc sắp xếp */}
@@ -117,8 +107,4 @@ export default function PaintingsPage({category, title = 'Tất cả tranh'}: Pa
             )}
         </main>
     );
-<<<<<<< HEAD
 }
-=======
-}
->>>>>>> origin/main

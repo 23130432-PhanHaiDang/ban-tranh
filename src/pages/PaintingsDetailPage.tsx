@@ -1,15 +1,9 @@
 import { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-<<<<<<< HEAD
 import { useDispatch } from 'react-redux';
 import { addToCart } from '../Store/slice/cartSlice';
 import { useAxios } from '../hooks/useAxios';
 import type { Painting } from '../types/painting';
-=======
-import { paintings } from '../data/paintings';
-import { useDispatch } from 'react-redux';
-import { addToCart } from '../Store/slice/cartSlice';
->>>>>>> origin/main
 
 export default function PaintingDetailPage() {
     const { id } = useParams<{ id: string }>();
@@ -20,7 +14,6 @@ export default function PaintingDetailPage() {
 
     const dispatch = useDispatch();
 
-<<<<<<< HEAD
     // Lấy dữ liệu từ json-server (1 lần gọi, dùng cho cả tranh chính và tranh liên quan)
     const { data, loading, error, refetch } = useAxios<Painting[]>('/paintings');
     const paintings = data ?? [];
@@ -28,12 +21,6 @@ export default function PaintingDetailPage() {
     // Tìm bức tranh theo id trên đường dẫn
     const painting = paintings.find((item) => item.id === Number(id));
 
-=======
-    // Tìm bức tranh theo id trên đường dẫn
-    const painting = paintings.find((item) => item.id === Number(id));
-
-
->>>>>>> origin/main
     // Khi bấm sang tranh liên quan khác, tự động cuộn lên đầu và reset số lượng
     useEffect(() => {
         window.scrollTo(0, 0);
@@ -41,7 +28,6 @@ export default function PaintingDetailPage() {
         setAddedMessage(false);
     }, [id]);
 
-<<<<<<< HEAD
     if (loading) {
         return (
             <main className="container main-content empty-state">
@@ -61,8 +47,6 @@ export default function PaintingDetailPage() {
         );
     }
 
-=======
->>>>>>> origin/main
     // Nếu nhập id không tồn tại
     if (!painting) {
         return (
@@ -81,10 +65,6 @@ export default function PaintingDetailPage() {
         .slice(0, 4);
 
     const handleAddToCart = () => {
-<<<<<<< HEAD
-=======
-        if (!painting) return;
->>>>>>> origin/main
         dispatch(
             addToCart({
                 id: painting.id,
@@ -175,8 +155,4 @@ export default function PaintingDetailPage() {
             )}
         </main>
     );
-<<<<<<< HEAD
 }
-=======
-}
->>>>>>> origin/main
