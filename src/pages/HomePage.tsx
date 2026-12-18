@@ -67,7 +67,7 @@ export default function HomePage() {
                 <h2 className="section-title">Tranh nổi bật</h2>
                 <div className="painting-grid">
                     {featuredPaintings.map((item) => (
-                        <div key={item.id} className="painting-card">
+                        <div key={item.id} className="painting-card" onClick={() => navigate(`/tranh/${item.id}`)}>
                             <img src={item.image} alt={item.title}/>
                             <div className="painting-info">
                                 <h3>{item.title}</h3>

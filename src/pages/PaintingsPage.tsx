@@ -1,13 +1,14 @@
-import { useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
-import { paintings } from '../data/paintings';
+import {useState} from 'react';
+import {useNavigate, useSearchParams} from 'react-router-dom';
+import {paintings} from '../data/paintings';
 
 interface PaintingsPageProps {
     category?: string;
     title?: string;
 }
 
-export default function PaintingsPage({ category, title = 'Tất cả tranh' }: PaintingsPageProps) {
+export default function PaintingsPage({category, title = 'Tất cả tranh'}: PaintingsPageProps) {
+    const navigate = useNavigate();
     const [sortOrder, setSortOrder] = useState<'default' | 'asc' | 'desc'>('default');
     const [searchParams, setSearchParams] = useSearchParams();
 
@@ -68,8 +69,8 @@ export default function PaintingsPage({ category, title = 'Tất cả tranh' }: 
             ) : (
                 <div className="painting-grid">
                     {sortedPaintings.map((item) => (
-                        <div key={item.id} className="painting-card">
-                            <img src={item.image} alt={item.title} />
+                        <div key={item.id} className="painting-card" onClick={() => navigate(`/tranh/${item.id}`)}>
+                            <img src={item.image} alt={item.title}/>
                             <div className="painting-info">
                                 <span className="painting-category">{item.categoryName}</span>
                                 <h3>{item.title}</h3>
