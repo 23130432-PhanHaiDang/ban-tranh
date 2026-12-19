@@ -81,7 +81,25 @@
       "image": "https://images.unsplash.com/photo-1578926375605-eaf7559b1458?w=500"
     }
   ],
-  "orders": [],
+  "orders": [
+    {
+      "userId": 1,
+      "customerName": "hUy",
+      "phone": "03125484745",
+      "address": "58C",
+      "items": [
+        {
+          "paintingId": 7,
+          "title": "Sắc màu hỗn độn",
+          "price": 3100000,
+          "quantity": 1
+        }
+      ],
+      "totalAmount": 3100000,
+      "createdAt": "2026-12-19T15:35:25.831Z",
+      "id": 1
+    }
+  ],
   "users": [
     {
       "id": 1,
