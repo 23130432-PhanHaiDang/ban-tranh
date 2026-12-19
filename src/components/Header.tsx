@@ -1,6 +1,5 @@
-
 import { Link, NavLink, useNavigate } from 'react-router-dom';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { FormEvent } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import type { RootState } from '../Store';
@@ -19,13 +18,10 @@ export default function Header() {
     const navigate = useNavigate();
     const dispatch = useDispatch();
     const [keyword, setKeyword] = useState('');
+    const [menuOpen, setMenuOpen] = useState(false);
+    const menuRef = useRef<HTMLDivElement>(null);
 
     const user = useSelector((state: RootState) => state.auth.user);
-
-    const handleLogout = () => {
-        dispatch(logout());
-        navigate('/');
-    };
 
     const cartItems = useSelector(
         (state: RootState) => state.cart.items
@@ -35,6 +31,33 @@ export default function Header() {
         (sum, item) => sum + item.quantity,
         0
     );
+
+    // Đóng menu người dùng khi bấm ra ngoài hoặc nhấn Escape
+    useEffect(() => {
+        if (!menuOpen) return;
+
+        const handleClickOutside = (e: MouseEvent) => {
+            if (menuRef.current && !menuRef.current.contains(e.target as Node)) {
+                setMenuOpen(false);
+            }
+        };
+        const handleEscape = (e: KeyboardEvent) => {
+            if (e.key === 'Escape') setMenuOpen(false);
+        };
+
+        document.addEventListener('mousedown', handleClickOutside);
+        document.addEventListener('keydown', handleEscape);
+        return () => {
+            document.removeEventListener('mousedown', handleClickOutside);
+            document.removeEventListener('keydown', handleEscape);
+        };
+    }, [menuOpen]);
+
+    const handleLogout = () => {
+        setMenuOpen(false);
+        dispatch(logout());
+        navigate('/');
+    };
 
     const handleSearch = (e: FormEvent<HTMLFormElement>) => {
         e.preventDefault();
@@ -68,53 +91,75 @@ export default function Header() {
                     <button type="submit">Tìm</button>
                 </form>
 
-                {/* Đơn hàng + Giỏ hàng + Đăng nhập */}
+                {/* Giỏ hàng + Tài khoản */}
                 <div className="header-actions">
 
-                    <button
-                        className="btn-outline"
-                        onClick={() => navigate('/don-hang')}
-                    >
-                        <i className="bi bi-receipt"></i>
-                        <span className="btn-label">Đơn hàng</span>
-                    </button>
-
-                    <button
-                        className="btn-outline"
-                        onClick={() => navigate('/gio-hang')}
+                    {/* Giỏ hàng: chỉ icon + badge (ẩn khi giỏ trống) */}
+                    <Link
+                        to="/gio-hang"
+                        className="btn-outline icon-btn"
+                        aria-label={
+                            totalQuantity > 0
+                                ? `Giỏ hàng, ${totalQuantity} sản phẩm`
+                                : 'Giỏ hàng'
+                        }
+                        title="Giỏ hàng"
                     >
                         <i className="bi bi-cart3"></i>
-                        <span className="btn-label">Giỏ hàng</span>
-                        <span className="badge">{totalQuantity}</span>
-                    </button>
+                        {totalQuantity > 0 && (
+                            <span className="cart-badge">{totalQuantity}</span>
+                        )}
+                    </Link>
 
                     {user ? (
-                        <>
-                            <span className="user-greeting">
-                                <i className="bi bi-person-circle"></i>
-                                <span className="btn-label">{user.name}</span>
-                            </span>
-                            <button className="btn-outline" onClick={handleLogout}>
-                                <i className="bi bi-box-arrow-right"></i>
-                                <span className="btn-label">Đăng xuất</span>
-                            </button>
-                        </>
-                    ) : (
-                        <>
+                        /* Đã đăng nhập: menu thả xuống */
+                        <div className="user-menu" ref={menuRef}>
                             <button
-                                className="btn-outline"
-                                onClick={() => navigate('/dang-nhap')}
+                                type="button"
+                                className="btn-outline user-trigger"
+                                aria-haspopup="menu"
+                                aria-expanded={menuOpen}
+                                onClick={() => setMenuOpen((open) => !open)}
                             >
+                                <i className="bi bi-person-circle"></i>
+                                <span className="btn-label user-name">{user.name}</span>
+                                <i className={`bi bi-chevron-down chevron ${menuOpen ? 'open' : ''}`}></i>
+                            </button>
+
+                            {menuOpen && (
+                                <div className="user-dropdown" role="menu">
+                                    <Link
+                                        to="/don-hang"
+                                        role="menuitem"
+                                        onClick={() => setMenuOpen(false)}
+                                    >
+                                        <i className="bi bi-receipt"></i>
+                                        Đơn hàng của tôi
+                                    </Link>
+                                    <div className="user-dropdown-divider"></div>
+                                    <button
+                                        type="button"
+                                        role="menuitem"
+                                        className="logout"
+                                        onClick={handleLogout}
+                                    >
+                                        <i className="bi bi-box-arrow-right"></i>
+                                        Đăng xuất
+                                    </button>
+                                </div>
+                            )}
+                        </div>
+                    ) : (
+                        /* Chưa đăng nhập: Đăng nhập (viền) + Đăng ký (nền đặc) */
+                        <>
+                            <Link to="/dang-nhap" className="btn-outline">
                                 <i className="bi bi-person-circle"></i>
                                 <span className="btn-label">Đăng nhập</span>
-                            </button>
-                            <button
-                                className="btn-outline"
-                                onClick={() => navigate('/dang-ky')}
-                            >
+                            </Link>
+                            <Link to="/dang-ky" className="btn-solid">
                                 <i className="bi bi-person-plus"></i>
                                 <span className="btn-label">Đăng ký</span>
-                            </button>
+                            </Link>
                         </>
                     )}
 

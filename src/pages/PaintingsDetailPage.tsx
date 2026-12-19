@@ -120,13 +120,13 @@ export default function PaintingsDetailPage() {
                         </div>
 
                         <button className="btn-primary" onClick={handleAddToCart}>
-                            🛒 Thêm vào giỏ hàng
+                            <i className="bi bi-cart-plus"></i> Thêm vào giỏ hàng
                         </button>
                     </div>
 
                     {addedMessage && (
                         <p className="added-msg">
-                            ✓ Đã thêm {quantity} bức "{painting.title}" vào giỏ hàng!
+                            <i className="bi bi-check-circle-fill"></i> Đã thêm {quantity} bức "{painting.title}" vào giỏ hàng!
                         </p>
                     )}
                 </div>
