@@ -1,10 +1,14 @@
 import { useNavigate } from 'react-router-dom';
+import { useSelector } from 'react-redux';
+import type { RootState } from '../Store';
 import { useAxios } from '../hooks/useAxios';
 import type { Order } from '../types/order';
 
 export default function OrdersPage() {
     const navigate = useNavigate();
-    const { data, loading, error, refetch } = useAxios<Order[]>('/orders');
+    const user = useSelector((state: RootState) => state.auth.user);
+    // Chỉ lấy đơn hàng của người đang đăng nhập
+    const { data, loading, error, refetch } = useAxios<Order[]>(`/orders?userId=${user?.id}`);
 
     // Đơn mới nhất hiển thị trước
     const orders = [...(data ?? [])].sort(

@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "server": "node server/server.js",
+    "server": "json-server-auth db.json --port 3001 --routes routes.json",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
     "preview": "vite preview"
@@ -13,10 +13,7 @@
   "dependencies": {
     "@reduxjs/toolkit": "^2.16.0",
     "axios": "^1.7.9",
-    "bcryptjs": "^2.4.3",
-    "cors": "^2.8.5",
-    "express": "^4.21.2",
-    "jsonwebtoken": "^9.0.2",
+    "json-server-auth": "^2.1.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-redux": "^9.3.1",
@@ -30,7 +27,7 @@
     "@vitejs/devtools-rolldown": "^0.9.2",
     "@vitejs/devtools-vite": "^0.9.2",
     "@vitejs/plugin-react": "^6.3.1",
-    "json-server": "^1.0.0-beta.15",
+    "json-server": "0.17.4",
     "oxlint": "^1.97.0",
     "typescript": "~7.0.2",
     "vite": "^8.4.3"

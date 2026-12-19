@@ -6,6 +6,7 @@ export interface OrderItem {
 }
 
 export interface NewOrder {
+    userId: number;
     customerName: string;
     phone: string;
     address: string;

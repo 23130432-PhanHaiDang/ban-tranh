@@ -1,7 +1,8 @@
 ### ==========================================
-### TEST API - Tranh Việt  (server: npm run server)
+### TEST API - Tranh Việt  (json-server + json-server-auth)
+### Chạy server: npm run server   (cổng 3001)
 ### Bấm nút ▶ bên trái mỗi đoạn để chạy.
-### Thứ tự gợi ý: 1 -> 2 (hoặc 3) -> các mục còn lại
+### Thứ tự gợi ý: 1 -> 4 (hoặc 5) -> các mục còn lại
 ### ==========================================
 
 
@@ -17,7 +18,7 @@ GET http://localhost:3001/paintings?category=phong-canh
 GET http://localhost:3001/paintings/1
 
 
-### 4. Đăng ký tài khoản (chạy 1 lần; chạy lại sẽ báo trùng email = 409)
+### 4. Đăng ký tài khoản (chạy lại sẽ báo 400 "Email already exists")
 POST http://localhost:3001/register
 Content-Type: application/json
 
@@ -29,10 +30,11 @@ Content-Type: application/json
 
 > {%
     client.global.set("token", response.body.accessToken);
+    client.global.set("userId", response.body.user.id);
 %}
 
 
-### 5. Đăng nhập (tự lưu token để các request bên dưới dùng)
+### 5. Đăng nhập (tự lưu token và userId cho các request bên dưới)
 POST http://localhost:3001/login
 Content-Type: application/json
 
@@ -43,10 +45,11 @@ Content-Type: application/json
 
 > {%
     client.global.set("token", response.body.accessToken);
+    client.global.set("userId", response.body.user.id);
 %}
 
 
-### 6. Đăng nhập SAI mật khẩu (mong đợi 401)
+### 6. Đăng nhập SAI mật khẩu (mong đợi 400 "Incorrect password")
 POST http://localhost:3001/login
 Content-Type: application/json
 
@@ -56,36 +59,59 @@ Content-Type: application/json
 }
 
 
-### 7. [Cần token] Thông tin người đang đăng nhập
-GET http://localhost:3001/me
+### 7. [Cần token] Danh sách đơn hàng của tôi
+GET http://localhost:3001/orders?userId={{userId}}
 Authorization: Bearer {{token}}
 
 
-### 8. [Cần token] Danh sách đơn hàng của tôi
-GET http://localhost:3001/orders
-Authorization: Bearer {{token}}
-
-
-### 9. [Cần token] Tạo đơn hàng
+### 8. [Cần token] Tạo đơn hàng (bắt buộc có userId trùng với người đăng nhập)
 POST http://localhost:3001/orders
 Authorization: Bearer {{token}}
 Content-Type: application/json
 
 {
+  "userId": {{userId}},
   "customerName": "Nguyen Van A",
   "phone": "0900000000",
   "address": "Phan Rang, Ninh Thuan",
   "items": [
     { "paintingId": 1, "title": "Biển xanh và cát vàng", "price": 1500000, "quantity": 1 }
   ],
-  "totalAmount": 1500000
+  "totalAmount": 1500000,
+  "createdAt": "2026-12-19T10:00:00.000Z"
 }
 
 
-### 10. KHÔNG có token (mong đợi 401)
+### 9. Tạo đơn nhưng userId SAI (mong đợi 403)
+POST http://localhost:3001/orders
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "userId": 9999,
+  "customerName": "Hacker",
+  "phone": "0",
+  "address": "x",
+  "items": [],
+  "totalAmount": 0,
+  "createdAt": "2026-12-19T10:00:00.000Z"
+}
+
+
+### 10. KHÔNG có token (mong đợi 401 "Missing authorization header")
 GET http://localhost:3001/orders
 
 
 ### 11. Token giả (mong đợi 401)
 GET http://localhost:3001/orders
 Authorization: Bearer abc.def.ghi
+
+
+### 12. Không được ghi vào bảng tranh (mong đợi 403 "Read only")
+POST http://localhost:3001/paintings
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "title": "Tranh giả"
+}

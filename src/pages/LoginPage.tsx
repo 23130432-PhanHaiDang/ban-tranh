@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Link, Navigate, useLocation } from 'react-router-dom';
-import axios from 'axios';
+import { getAuthErrorMessage } from '../utils/auth';
 import { api } from '../api/client';
 import type { RootState } from '../Store';
 import { loginSuccess } from '../Store/slice/authSlice';
@@ -40,11 +40,7 @@ export default function LoginPage() {
             const res = await api.post<AuthResponse>('/login', { email: email.trim(), password });
             dispatch(loginSuccess(res.data));
         } catch (err) {
-            setError(
-                axios.isAxiosError(err) && err.response?.data?.message
-                    ? err.response.data.message
-                    : 'Không thể kết nối tới máy chủ. Hãy chắc chắn server đang chạy (npm run server).'
-            );
+            setError(getAuthErrorMessage(err));
             setSubmitting(false);
         }
     };

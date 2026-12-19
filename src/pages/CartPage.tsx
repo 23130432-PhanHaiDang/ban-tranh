@@ -10,6 +10,7 @@ export default function CartPage() {
     const dispatch = useDispatch();
     const navigate = useNavigate();
     const cartItems = useSelector((state: RootState) => state.cart.items);
+    const user = useSelector((state: RootState) => state.auth.user);
 
     const [customerName, setCustomerName] = useState('');
     const [phone, setPhone] = useState('');
@@ -22,12 +23,14 @@ export default function CartPage() {
 
     const handleCheckout = async (e: FormEvent) => {
         e.preventDefault();
+        if (!user) return;
         if (!customerName.trim() || !phone.trim() || !address.trim()) {
             alert('Vui lòng điền đầy đủ thông tin giao hàng!');
             return;
         }
 
         const newOrder: NewOrder = {
+            userId: user.id, // json-server-auth yêu cầu đơn hàng phải có userId trùng với người đăng nhập
             customerName: customerName.trim(),
             phone: phone.trim(),
             address: address.trim(),
