@@ -5,7 +5,7 @@ import { addToCart } from '../Store/slice/cartSlice';
 import { useAxios } from '../hooks/useAxios';
 import type { Painting } from '../types/painting';
 
-export default function PaintingDetailPage() {
+export default function PaintingsDetailPage() {
     const { id } = useParams<{ id: string }>();
     const navigate = useNavigate();
 

@@ -1,0 +1,91 @@
+### ==========================================
+### TEST API - Tranh Việt  (server: npm run server)
+### Bấm nút ▶ bên trái mỗi đoạn để chạy.
+### Thứ tự gợi ý: 1 -> 2 (hoặc 3) -> các mục còn lại
+### ==========================================
+
+
+### 1. [Công khai] Danh sách tất cả tranh
+GET http://localhost:3001/paintings
+
+
+### 2. [Công khai] Lọc tranh theo danh mục
+GET http://localhost:3001/paintings?category=phong-canh
+
+
+### 3. [Công khai] Chi tiết 1 tranh
+GET http://localhost:3001/paintings/1
+
+
+### 4. Đăng ký tài khoản (chạy 1 lần; chạy lại sẽ báo trùng email = 409)
+POST http://localhost:3001/register
+Content-Type: application/json
+
+{
+  "name": "Nguyen Van A",
+  "email": "a@gmail.com",
+  "password": "123456"
+}
+
+> {%
+    client.global.set("token", response.body.accessToken);
+%}
+
+
+### 5. Đăng nhập (tự lưu token để các request bên dưới dùng)
+POST http://localhost:3001/login
+Content-Type: application/json
+
+{
+  "email": "a@gmail.com",
+  "password": "123456"
+}
+
+> {%
+    client.global.set("token", response.body.accessToken);
+%}
+
+
+### 6. Đăng nhập SAI mật khẩu (mong đợi 401)
+POST http://localhost:3001/login
+Content-Type: application/json
+
+{
+  "email": "a@gmail.com",
+  "password": "saimatkhau"
+}
+
+
+### 7. [Cần token] Thông tin người đang đăng nhập
+GET http://localhost:3001/me
+Authorization: Bearer {{token}}
+
+
+### 8. [Cần token] Danh sách đơn hàng của tôi
+GET http://localhost:3001/orders
+Authorization: Bearer {{token}}
+
+
+### 9. [Cần token] Tạo đơn hàng
+POST http://localhost:3001/orders
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "customerName": "Nguyen Van A",
+  "phone": "0900000000",
+  "address": "Phan Rang, Ninh Thuan",
+  "items": [
+    { "paintingId": 1, "title": "Biển xanh và cát vàng", "price": 1500000, "quantity": 1 }
+  ],
+  "totalAmount": 1500000
+}
+
+
+### 10. KHÔNG có token (mong đợi 401)
+GET http://localhost:3001/orders
+
+
+### 11. Token giả (mong đợi 401)
+GET http://localhost:3001/orders
+Authorization: Bearer abc.def.ghi

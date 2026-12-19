@@ -2,8 +2,9 @@
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { useState } from 'react';
 import type { FormEvent } from 'react';
-import { useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import type { RootState } from '../Store';
+import { logout } from '../Store/slice/authSlice';
 
 const categories = [
     { to: '/', label: 'Trang chủ', end: true },
@@ -16,7 +17,15 @@ const categories = [
 
 export default function Header() {
     const navigate = useNavigate();
+    const dispatch = useDispatch();
     const [keyword, setKeyword] = useState('');
+
+    const user = useSelector((state: RootState) => state.auth.user);
+
+    const handleLogout = () => {
+        dispatch(logout());
+        navigate('/');
+    };
 
     const cartItems = useSelector(
         (state: RootState) => state.cart.items
@@ -79,13 +88,35 @@ export default function Header() {
                         <span className="badge">{totalQuantity}</span>
                     </button>
 
-                    <button
-                        className="btn-outline"
-                        onClick={() => navigate('/dang-nhap')}
-                    >
-                        <i className="bi bi-person-circle"></i>
-                        <span className="btn-label">Đăng nhập</span>
-                    </button>
+                    {user ? (
+                        <>
+                            <span className="user-greeting">
+                                <i className="bi bi-person-circle"></i>
+                                <span className="btn-label">{user.name}</span>
+                            </span>
+                            <button className="btn-outline" onClick={handleLogout}>
+                                <i className="bi bi-box-arrow-right"></i>
+                                <span className="btn-label">Đăng xuất</span>
+                            </button>
+                        </>
+                    ) : (
+                        <>
+                            <button
+                                className="btn-outline"
+                                onClick={() => navigate('/dang-nhap')}
+                            >
+                                <i className="bi bi-person-circle"></i>
+                                <span className="btn-label">Đăng nhập</span>
+                            </button>
+                            <button
+                                className="btn-outline"
+                                onClick={() => navigate('/dang-ky')}
+                            >
+                                <i className="bi bi-person-plus"></i>
+                                <span className="btn-label">Đăng ký</span>
+                            </button>
+                        </>
+                    )}
 
                 </div>
 

@@ -81,5 +81,13 @@
       "image": "https://images.unsplash.com/photo-1578926375605-eaf7559b1458?w=500"
     }
   ],
-  "orders": []
+  "orders": [],
+  "users": [
+    {
+      "id": 1,
+      "name": "test",
+      "email": "test@gmail.com",
+      "password": "$2a$10$1xIJY048Zy0zK4qjR6fV4u91VUYVaiiK2EHTd8ei1GAAbyTKcGgpu"
+    }
+  ]
 }
