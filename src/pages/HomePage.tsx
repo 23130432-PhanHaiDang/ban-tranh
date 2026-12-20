@@ -1,79 +1,13 @@
-import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { useDispatch } from 'react-redux';
 import { useAxios } from '../hooks/useAxios';
-import { addToCart } from '../Store/slice/cartSlice';
+import PaintingCard from '../components/PaintingCard';
 import type { Painting } from '../types/painting';
-
-const categories = [
-    { name: 'Phong cảnh', path: '/phong-canh' },
-    { name: 'Chân dung', path: '/chan-dung' },
-    { name: 'Trừu tượng', path: '/truu-tuong' },
-    { name: 'Tĩnh vật', path: '/tinh-vat' },
-];
+import { categories } from '../data/categories';
 
 // Tranh nổi bật: 4 tác phẩm giá trị cao nhất
 const FEATURED_PARAMS = { _sort: 'price', _order: 'desc', _limit: 4 };
 // Tranh mới nhất: 4 tác phẩm có id lớn nhất (thêm vào sau cùng)
 const NEWEST_PARAMS = { _sort: 'id', _order: 'desc', _limit: 4 };
-
-/* ---------- Thẻ tranh (có nút Thêm vào giỏ) ---------- */
-function PaintingCard({ item }: { item: Painting }) {
-    const dispatch = useDispatch();
-    const [added, setAdded] = useState(false);
-    const timerRef = useRef<number | undefined>(undefined);
-
-    // Dọn timer khi thẻ bị gỡ khỏi màn hình
-    useEffect(() => () => window.clearTimeout(timerRef.current), []);
-
-    const handleAdd = () => {
-        dispatch(
-            addToCart({
-                id: item.id,
-                title: item.title,
-                price: item.price,
-                image: item.image,
-                artist: item.artist,
-                quantity: 1,
-            })
-        );
-        setAdded(true);
-        window.clearTimeout(timerRef.current);
-        timerRef.current = window.setTimeout(() => setAdded(false), 1500);
-    };
-
-    return (
-        <div className="painting-card home-card">
-            <Link to={`/tranh/${item.id}`} className="home-card-link">
-                <img src={item.image} alt={item.title} loading="lazy" />
-                <div className="painting-info">
-                    <span className="home-card-category">{item.categoryName}</span>
-                    <h3>{item.title}</h3>
-                    <span className="home-card-artist">Họa sĩ: {item.artist}</span>
-                    <span className="home-card-size">{item.size}</span>
-                    <p>{item.price.toLocaleString('vi-VN')}đ</p>
-                </div>
-            </Link>
-            <div className="home-card-actions">
-                <button
-                    type="button"
-                    className={`btn-add-cart ${added ? 'added' : ''}`}
-                    onClick={handleAdd}
-                >
-                    {added ? (
-                        <>
-                            <i className="bi bi-check-lg"></i> Đã thêm
-                        </>
-                    ) : (
-                        <>
-                            <i className="bi bi-cart-plus"></i> Thêm vào giỏ
-                        </>
-                    )}
-                </button>
-            </div>
-        </div>
-    );
-}
 
 /* ---------- Một khu vực tranh: tiêu đề + "Xem tất cả" + lưới tranh ---------- */
 interface PaintingSectionProps {
@@ -115,7 +49,7 @@ function PaintingSection({ title, params, viewAllTo = '/tat-ca' }: PaintingSecti
             {!loading && !error && paintings.length > 0 && (
                 <div className="painting-grid">
                     {paintings.map((item) => (
-                        <PaintingCard key={item.id} item={item} />
+                        <PaintingCard key={item.id} painting={item} showAddToCart />
                     ))}
                 </div>
             )}
@@ -140,13 +74,9 @@ export default function HomePage() {
                 <h2 className="section-title">Danh mục tranh</h2>
                 <div className="category-grid">
                     {categories.map((cat) => (
-                        <div
-                            key={cat.path}
-                            className="category-card"
-                            onClick={() => navigate(cat.path)}
-                        >
+                        <Link key={cat.path} to={cat.path} className="category-card">
                             {cat.name}
-                        </div>
+                        </Link>
                     ))}
                 </div>
             </section>

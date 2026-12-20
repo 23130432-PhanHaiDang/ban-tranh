@@ -1,8 +1,11 @@
-import { useEffect, useState } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
-import { useDispatch } from 'react-redux';
+import { useEffect, useRef, useState } from 'react';
+import { Link, useNavigate, useParams } from 'react-router-dom';
+import { useDispatch, useSelector } from 'react-redux';
+import type { RootState } from '../Store';
 import { addToCart } from '../Store/slice/cartSlice';
 import { useAxios } from '../hooks/useAxios';
+import RelatedPaintings from '../components/RelatedPaintings';
+import { getCategory } from '../data/categories';
 import type { Painting } from '../types/painting';
 
 export default function PaintingsDetailPage() {
@@ -10,23 +13,28 @@ export default function PaintingsDetailPage() {
     const navigate = useNavigate();
 
     const [quantity, setQuantity] = useState(1);
-    const [addedMessage, setAddedMessage] = useState(false);
+    const [addedCount, setAddedCount] = useState(0); // số lượng vừa thêm (0 = ẩn thông báo)
+    const timerRef = useRef<number | undefined>(undefined);
 
     const dispatch = useDispatch();
 
-    // Lấy dữ liệu từ json-server (1 lần gọi, dùng cho cả tranh chính và tranh liên quan)
-    const { data, loading, error, refetch } = useAxios<Painting[]>('/paintings');
-    const paintings = data ?? [];
+    // Số lượng bức tranh này đang có trong giỏ (0 nếu chưa có)
+    const inCart = useSelector(
+        (state: RootState) => state.cart.items.find((item) => item.id === Number(id))?.quantity ?? 0
+    );
 
-    // Tìm bức tranh theo id trên đường dẫn
-    const painting = paintings.find((item) => item.id === Number(id));
+    // Chỉ lấy đúng 1 bức tranh theo id trên đường dẫn (GET /paintings/:id)
+    const { data: painting, loading, error, notFound, refetch } = useAxios<Painting>(`/paintings/${id}`);
 
     // Khi bấm sang tranh liên quan khác, tự động cuộn lên đầu và reset số lượng
     useEffect(() => {
         window.scrollTo(0, 0);
         setQuantity(1);
-        setAddedMessage(false);
+        setAddedCount(0);
     }, [id]);
+
+    // Dọn timer khi rời trang
+    useEffect(() => () => window.clearTimeout(timerRef.current), []);
 
     if (loading) {
         return (
@@ -36,19 +44,8 @@ export default function PaintingsDetailPage() {
         );
     }
 
-    if (error) {
-        return (
-            <main className="container main-content empty-state">
-                <p>{error}</p>
-                <button className="btn-primary" style={{ marginTop: 16 }} onClick={refetch}>
-                    Thử lại
-                </button>
-            </main>
-        );
-    }
-
-    // Nếu nhập id không tồn tại
-    if (!painting) {
+    // id không tồn tại (server trả 404)
+    if (notFound) {
         return (
             <main className="container main-content empty-state">
                 <h2>Không tìm thấy bức tranh này!</h2>
@@ -59,12 +56,27 @@ export default function PaintingsDetailPage() {
         );
     }
 
-    // Lọc ra tối đa 4 bức tranh cùng danh mục để gợi ý bên dưới
-    const relatedPaintings = paintings
-        .filter((item) => item.category === painting.category && item.id !== painting.id)
-        .slice(0, 4);
+    // Lỗi kết nối máy chủ hoặc chưa có dữ liệu
+    if (error || !painting) {
+        return (
+            <main className="container main-content empty-state">
+                <p>{error ?? 'Không thể tải thông tin tranh.'}</p>
+                <button className="btn-primary" style={{ marginTop: 16 }} onClick={refetch}>
+                    Thử lại
+                </button>
+            </main>
+        );
+    }
 
-    const handleAddToCart = () => {
+    // ----- Tồn kho -----
+    const soldOut = painting.stock <= 0;
+    // Còn được thêm bao nhiêu bức nữa (tồn kho trừ đi số đã có trong giỏ)
+    const remaining = Math.max(0, painting.stock - inCart);
+    const reachedLimit = !soldOut && remaining === 0; // đã thêm đủ số lượng vào giỏ
+    const selectedQuantity = Math.min(quantity, Math.max(remaining, 1));
+    const category = getCategory(painting.category);
+
+    const dispatchAddToCart = () => {
         dispatch(
             addToCart({
                 id: painting.id,
@@ -72,19 +84,42 @@ export default function PaintingsDetailPage() {
                 price: painting.price,
                 image: painting.image,
                 artist: painting.artist,
-                quantity,
+                quantity: selectedQuantity,
+                stock: painting.stock,
             })
         );
-        setAddedMessage(true);
-        setTimeout(() => setAddedMessage(false), 2500);
+    };
+
+    const handleAddToCart = () => {
+        if (remaining === 0) return;
+        dispatchAddToCart();
+        setAddedCount(selectedQuantity);
+        setQuantity(1);
+        window.clearTimeout(timerRef.current);
+        timerRef.current = window.setTimeout(() => setAddedCount(0), 2500);
+    };
+
+    // Mua ngay: thêm vào giỏ (nếu còn được thêm) rồi sang trang giỏ hàng.
+    // Chưa đăng nhập thì ProtectedRoute tự chuyển sang trang đăng nhập và nhớ trang quay lại.
+    const handleBuyNow = () => {
+        if (remaining > 0) dispatchAddToCart();
+        navigate('/gio-hang');
     };
 
     return (
         <main className="container main-content">
-            {/* Nút quay lại */}
-            <button className="back-btn" onClick={() => navigate(-1)}>
-                ← Quay lại
-            </button>
+            {/* Đường dẫn: Trang chủ › Thể loại › Tên tranh */}
+            <nav className="breadcrumb" aria-label="Đường dẫn">
+                <Link to="/">Trang chủ</Link>
+                <span className="breadcrumb-sep" aria-hidden="true">›</span>
+                {category ? (
+                    <Link to={category.path}>{painting.categoryName}</Link>
+                ) : (
+                    <Link to="/tat-ca">Tất cả tranh</Link>
+                )}
+                <span className="breadcrumb-sep" aria-hidden="true">›</span>
+                <span className="breadcrumb-current" aria-current="page">{painting.title}</span>
+            </nav>
 
             {/* Khung chi tiết 2 cột */}
             <div className="detail-layout">
@@ -102,57 +137,84 @@ export default function PaintingsDetailPage() {
                     <div className="detail-specs">
                         <p><strong>Họa sĩ:</strong> {painting.artist}</p>
                         <p><strong>Kích thước:</strong> {painting.size}</p>
-                        <p><strong>Chất liệu:</strong> Sơn dầu trên vải toan (Canvas)</p>
-                        <p><strong>Tình trạng:</strong> Tác phẩm độc bản, còn hàng</p>
+                        <p><strong>Chất liệu:</strong> {painting.material}</p>
+                        {painting.year && <p><strong>Năm sáng tác:</strong> {painting.year}</p>}
+                        <p>
+                            <strong>Tình trạng:</strong>{' '}
+                            {soldOut
+                                ? 'Hết hàng'
+                                : painting.stock === 1
+                                    ? 'Tác phẩm độc bản, còn hàng'
+                                    : `Còn ${painting.stock} bức`}
+                        </p>
                     </div>
 
-                    <p className="detail-desc">
-                        Tác phẩm "{painting.title}" được sáng tác thủ công bởi họa sĩ {painting.artist},
-                        phù hợp treo trang trí phòng khách, phòng làm việc hoặc làm quà tặng nghệ thuật sang trọng.
-                    </p>
+                    <p className="detail-desc">{painting.description}</p>
 
-                    {/* Chọn số lượng & Nút thêm giỏ hàng */}
-                    <div className="detail-actions">
-                        <div className="quantity-box">
-                            <button onClick={() => setQuantity((q) => Math.max(1, q - 1))}>-</button>
-                            <span>{quantity}</span>
-                            <button onClick={() => setQuantity((q) => q + 1)}>+</button>
-                        </div>
+                    {/* Khu vực mua hàng: tùy theo tình trạng kho và giỏ hàng */}
+                    {soldOut ? (
+                        <p className="stock-note stock-note-out">Tác phẩm này hiện đã hết hàng.</p>
+                    ) : reachedLimit ? (
+                        <>
+                            <p className="stock-note">
+                                <i className="bi bi-check-circle-fill"></i>{' '}
+                                {painting.stock === 1
+                                    ? 'Bức tranh này đã có trong giỏ hàng của bạn.'
+                                    : `Bạn đã thêm tối đa ${painting.stock} bức vào giỏ hàng.`}
+                            </p>
+                            <div className="detail-actions">
+                                <button className="btn-primary" onClick={() => navigate('/gio-hang')}>
+                                    <i className="bi bi-cart-check"></i> Xem giỏ hàng
+                                </button>
+                            </div>
+                        </>
+                    ) : (
+                        <>
+                            <div className="detail-actions">
+                                {/* Chỉ hiện ô chọn số lượng khi có thể mua từ 2 bức trở lên */}
+                                {remaining > 1 && (
+                                    <div className="quantity-box">
+                                        <button
+                                            onClick={() => setQuantity((q) => Math.max(1, q - 1))}
+                                            disabled={selectedQuantity <= 1}
+                                        >
+                                            -
+                                        </button>
+                                        <span>{selectedQuantity}</span>
+                                        <button
+                                            onClick={() => setQuantity((q) => Math.min(remaining, q + 1))}
+                                            disabled={selectedQuantity >= remaining}
+                                        >
+                                            +
+                                        </button>
+                                    </div>
+                                )}
 
-                        <button className="btn-primary" onClick={handleAddToCart}>
-                            <i className="bi bi-cart-plus"></i> Thêm vào giỏ hàng
-                        </button>
-                    </div>
+                                <button className="btn-primary" onClick={handleAddToCart}>
+                                    <i className="bi bi-cart-plus"></i> Thêm vào giỏ hàng
+                                </button>
+                                <button className="btn-secondary" onClick={handleBuyNow}>
+                                    Mua ngay
+                                </button>
+                            </div>
 
-                    {addedMessage && (
+                            {remaining > 1 && selectedQuantity >= remaining && (
+                                <p className="stock-note">Đã chọn tối đa số lượng còn lại ({remaining} bức).</p>
+                            )}
+                        </>
+                    )}
+
+                    {/* Thông báo "đã thêm" chỉ hiện khi còn tiếp tục thêm được; khi đã đủ số lượng thì ghi chú bên trên đã nói rõ */}
+                    {addedCount > 0 && !reachedLimit && (
                         <p className="added-msg">
-                            <i className="bi bi-check-circle-fill"></i> Đã thêm {quantity} bức "{painting.title}" vào giỏ hàng!
+                            <i className="bi bi-check-circle-fill"></i> Đã thêm {addedCount} bức "{painting.title}" vào giỏ hàng!
                         </p>
                     )}
                 </div>
             </div>
 
-            {/* Tranh cùng danh mục */}
-            {relatedPaintings.length > 0 && (
-                <section className="section" style={{ marginTop: 60 }}>
-                    <h2 className="section-title">Tranh cùng thể loại</h2>
-                    <div className="painting-grid">
-                        {relatedPaintings.map((item) => (
-                            <div
-                                key={item.id}
-                                className="painting-card"
-                                onClick={() => navigate(`/tranh/${item.id}`)}
-                            >
-                                <img src={item.image} alt={item.title} />
-                                <div className="painting-info">
-                                    <h3>{item.title}</h3>
-                                    <p className="painting-price">{item.price.toLocaleString('vi-VN')}đ</p>
-                                </div>
-                            </div>
-                        ))}
-                    </div>
-                </section>
-            )}
+            {/* Tranh cùng danh mục (tự gọi API riêng) */}
+            <RelatedPaintings category={painting.category} excludeId={painting.id} />
         </main>
     );
 }

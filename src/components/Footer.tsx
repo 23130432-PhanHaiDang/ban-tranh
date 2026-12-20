@@ -1,12 +1,10 @@
 import { Link } from 'react-router-dom';
+import { categories } from '../data/categories';
 
 const quickLinks = [
 	{ to: '/', label: 'Trang chủ' },
 	{ to: '/tat-ca', label: 'Tất cả tranh' },
-	{ to: '/phong-canh', label: 'Phong cảnh' },
-	{ to: '/chan-dung', label: 'Chân dung' },
-	{ to: '/truu-tuong', label: 'Trừu tượng' },
-	{ to: '/tinh-vat', label: 'Tĩnh vật' },
+	...categories.map((c) => ({ to: c.path, label: c.name })),
 ];
 
 export default function Footer() {

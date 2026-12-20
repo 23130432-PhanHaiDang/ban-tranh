@@ -1,4 +1,6 @@
-export type PaintingCategory = 'phong-canh' | 'chan-dung' | 'truu-tuong' | 'tinh-vat';
+import type { PaintingCategory } from '../data/categories';
+
+export type { PaintingCategory };
 
 export interface Painting {
     id: number;
@@ -9,4 +11,8 @@ export interface Painting {
     artist: string;
     size: string;
     image: string;
+    description: string;
+    material: string;
+    year?: number;
+    stock: number; // 1 = tác phẩm độc bản còn hàng, 0 = hết hàng
 }

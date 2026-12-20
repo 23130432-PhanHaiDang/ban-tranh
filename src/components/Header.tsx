@@ -6,21 +6,20 @@ import type { RootState } from '../Store';
 import { logout } from '../Store/slice/authSlice';
 import { useAxios } from '../hooks/useAxios';
 import type { Painting } from '../types/painting';
+import { categories } from '../data/categories';
+import { normalizeText } from '../utils/text';
 
-const categories = [
+const navItems: { to: string; label: string; end?: boolean }[] = [
     { to: '/', label: 'Trang chủ', end: true },
     { to: '/tat-ca', label: 'Tất cả tranh' },
-    { to: '/phong-canh', label: 'Phong cảnh' },
-    { to: '/chan-dung', label: 'Chân dung' },
-    { to: '/truu-tuong', label: 'Trừu tượng' },
-    { to: '/tinh-vat', label: 'Tĩnh vật' },
+    ...categories.map((c) => ({ to: c.path, label: c.name })),
 ];
 
 const MAX_SUGGESTIONS = 5;
 
-// In đậm phần chữ trùng với từ khóa đang gõ
+// In đậm phần chữ trùng với từ khóa đang gõ (không phân biệt dấu)
 function highlight(text: string, query: string): ReactNode {
-    const index = text.toLowerCase().indexOf(query.toLowerCase());
+    const index = normalizeText(text).indexOf(normalizeText(query));
     if (index === -1) return text;
     return (
         <>
@@ -59,15 +58,15 @@ export default function Header() {
 
     const trimmedKeyword = keyword.trim();
 
-    // Lọc theo tên tranh hoặc tên họa sĩ (giống cách lọc ở trang Tất cả tranh)
+    // Lọc theo tên tranh hoặc tên họa sĩ, không phân biệt dấu (giống cách lọc ở trang Tất cả tranh)
     const suggestions = useMemo(() => {
         if (!trimmedKeyword || !allPaintings) return [];
-        const query = trimmedKeyword.toLowerCase();
+        const query = normalizeText(trimmedKeyword);
         return allPaintings
             .filter(
                 (item) =>
-                    item.title.toLowerCase().includes(query) ||
-                    item.artist.toLowerCase().includes(query)
+                    normalizeText(item.title).includes(query) ||
+                    normalizeText(item.artist).includes(query)
             )
             .slice(0, MAX_SUGGESTIONS);
     }, [allPaintings, trimmedKeyword]);
@@ -304,7 +303,7 @@ export default function Header() {
             {/* Menu danh mục: thanh nền đen, tràn hết chiều ngang */}
             <div className="nav-bar">
                 <nav className="container nav-links" aria-label="Danh mục tranh">
-                    {categories.map((item) => (
+                    {navItems.map((item) => (
                         <NavLink
                             key={item.to}
                             to={item.to}

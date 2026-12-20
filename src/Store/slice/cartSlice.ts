@@ -7,6 +7,7 @@ export interface CartItem {
     image: string;
     artist: string;
     quantity: number;
+    stock: number; // số lượng tối đa được mua (tồn kho của bức tranh)
 }
 
 interface CartState {
@@ -21,20 +22,27 @@ const cartSlice = createSlice({
     name: 'cart',
     initialState,
     reducers: {
-        // 1. Thêm tranh vào giỏ
+        // 1. Thêm tranh vào giỏ (không vượt quá tồn kho)
         addToCart: (state, action: PayloadAction<CartItem>) => {
+            const { stock } = action.payload;
             const existing = state.items.find((item) => item.id === action.payload.id);
             if (existing) {
-                existing.quantity += action.payload.quantity;
+                existing.stock = stock;
+                existing.quantity = Math.min(stock, existing.quantity + action.payload.quantity);
             } else {
-                state.items.push(action.payload);
+                const quantity = Math.min(stock, action.payload.quantity);
+                if (quantity > 0) {
+                    state.items.push({ ...action.payload, quantity });
+                }
             }
         },
-        // 2. Tăng hoặc giảm số lượng
+        // 2. Tăng hoặc giảm số lượng (tối thiểu 1, tối đa bằng tồn kho)
         updateQuantity: (state, action: PayloadAction<{ id: number; amount: number }>) => {
             const item = state.items.find((i) => i.id === action.payload.id);
-            if (item && item.quantity + action.payload.amount >= 1) {
-                item.quantity += action.payload.amount;
+            if (!item) return;
+            const next = item.quantity + action.payload.amount;
+            if (next >= 1 && next <= item.stock) {
+                item.quantity = next;
             }
         },
         // 3. Xóa 1 bức tranh khỏi giỏ

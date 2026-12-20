@@ -109,7 +109,13 @@ export default function CartPage() {
                             <div className="quantity-box">
                                 <button onClick={() => dispatch(updateQuantity({ id: item.id, amount: -1 }))}>-</button>
                                 <span>{item.quantity}</span>
-                                <button onClick={() => dispatch(updateQuantity({ id: item.id, amount: 1 }))}>+</button>
+                                <button
+                                    onClick={() => dispatch(updateQuantity({ id: item.id, amount: 1 }))}
+                                    disabled={item.quantity >= item.stock}
+                                    title={item.quantity >= item.stock ? `Chỉ còn ${item.stock} bức` : undefined}
+                                >
+                                    +
+                                </button>
                             </div>
 
                             <div className="cart-item-subtotal">

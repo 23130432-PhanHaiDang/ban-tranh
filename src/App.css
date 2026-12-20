@@ -292,6 +292,8 @@
 }
 
 .category-card {
+    display: block;
+    color: inherit;
     border: 1px solid #e5e7eb;
     border-radius: 8px;
     padding: 18px;
@@ -324,6 +326,19 @@
 
 .painting-card:hover {
     transform: translateY(-4px);
+}
+
+/* Thẻ tranh là thẻ <a>: hiển thị như khối và giữ màu chữ gốc */
+.painting-card-link {
+    display: block;
+    color: inherit;
+}
+
+.painting-card-link:focus-visible,
+.category-card:focus-visible,
+.home-card-link:focus-visible {
+    outline: 2px solid #111827;
+    outline-offset: 2px;
 }
 
 .painting-card img {
@@ -362,6 +377,35 @@
 .back-btn:hover {
     color: #111827;
     text-decoration: underline;
+}
+
+/* Đường dẫn (breadcrumb) trên trang chi tiết */
+.breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 20px;
+    font-size: 14px;
+    color: #6b7280;
+}
+
+.breadcrumb a {
+    color: #4b5563;
+}
+
+.breadcrumb a:hover {
+    color: #111827;
+    text-decoration: underline;
+}
+
+.breadcrumb-sep {
+    color: #9ca3af;
+}
+
+.breadcrumb-current {
+    color: #111827;
+    font-weight: 500;
 }
 
 .detail-layout {
@@ -459,6 +503,51 @@
 
 .btn-primary:hover {
     background: #111827;
+}
+
+.btn-primary:disabled,
+.btn-add-cart:disabled {
+    background: #9ca3af;
+    cursor: not-allowed;
+}
+
+.btn-secondary {
+    background: #fff;
+    color: #1f2937;
+    border: 1px solid #1f2937;
+    padding: 10px 24px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-secondary:hover {
+    background: #f3f4f6;
+}
+
+.quantity-box button:disabled {
+    color: #9ca3af;
+    cursor: not-allowed;
+}
+
+.quantity-box button:disabled:hover {
+    background: #f9fafb;
+}
+
+.stock-note {
+    margin-bottom: 14px;
+    font-size: 14px;
+    color: #059669;
+    font-weight: 500;
+}
+
+.stock-note-out {
+    color: #dc2626;
+}
+
+.detail-actions {
+    flex-wrap: wrap;
 }
 
 .added-msg {
@@ -1000,4 +1089,452 @@
     font-size: 14px;
     color: #6b7280;
     text-align: center;
+}
+
+/* ===== Trang danh sách tranh ===== */
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.page-title {
+    font-size: 28px;
+    font-weight: 700;
+    color: #111827;
+    margin-bottom: 4px;
+}
+
+.page-subtitle {
+    font-size: 14px;
+    color: #6b7280;
+}
+
+.page-subtitle strong {
+    color: #111827;
+}
+
+.clear-search {
+    background: none;
+    border: none;
+    padding: 0;
+    font-size: 14px;
+    color: #ef4444;
+    cursor: pointer;
+}
+
+.clear-search:hover {
+    text-decoration: underline;
+}
+
+.sort-select {
+    height: 40px;
+    padding: 0 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    background: #fff;
+    font-size: 14px;
+    color: #374151;
+    cursor: pointer;
+    outline: none;
+}
+
+.sort-select:hover,
+.sort-select:focus-visible {
+    border-color: #111827;
+}
+
+/* Nút lọc theo thể loại */
+.filter-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 24px;
+}
+
+.chip {
+    padding: 7px 16px;
+    border: 1px solid #d1d5db;
+    border-radius: 999px;
+    background: #fff;
+    font-size: 14px;
+    color: #374151;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s, color 0.2s;
+}
+
+.chip:hover {
+    border-color: #111827;
+}
+
+.chip.active {
+    background: #1f2937;
+    border-color: #1f2937;
+    color: #fff;
+}
+
+.chip:focus-visible {
+    outline: 2px solid #111827;
+    outline-offset: 2px;
+}
+
+/* Bộ lọc nâng cao: họa sĩ, chất liệu, năm, tình trạng, kích thước */
+.advanced-filters {
+    margin-bottom: 24px;
+}
+
+.advanced-filters-bar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+}
+
+.filter-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 40px;
+    padding: 0 14px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    background: #fff;
+    font-size: 14px;
+    color: #374151;
+    cursor: pointer;
+}
+
+.filter-toggle:hover {
+    border-color: #111827;
+}
+
+.filter-toggle:focus-visible {
+    outline: 2px solid #111827;
+    outline-offset: 2px;
+}
+
+.filter-count {
+    min-width: 20px;
+    height: 20px;
+    padding: 0 6px;
+    border-radius: 999px;
+    background: #ef4444;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 20px;
+    text-align: center;
+}
+
+.filter-panel {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 14px 16px;
+    margin-top: 12px;
+    padding: 16px;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    background: #f9fafb;
+}
+
+.filter-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #4b5563;
+}
+
+.filter-field .sort-select {
+    width: 100%;
+}
+
+/* ===== Bố cục 2 cột: thanh lọc bên trái + lưới tranh bên phải ===== */
+.shop-layout {
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: 32px;
+    align-items: start;
+}
+
+.shop-sidebar {
+    position: sticky;
+    top: 120px;
+    max-height: calc(100vh - 140px);
+    overflow-y: auto;
+    padding-right: 8px;
+    scrollbar-width: thin;
+    scrollbar-color: #d1d5db transparent;
+}
+
+.shop-sidebar::-webkit-scrollbar,
+.side-group-body::-webkit-scrollbar {
+    width: 6px;
+}
+
+.shop-sidebar::-webkit-scrollbar-thumb,
+.side-group-body::-webkit-scrollbar-thumb {
+    background: #d1d5db;
+    border-radius: 999px;
+}
+
+.shop-sidebar::-webkit-scrollbar-track,
+.side-group-body::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.shop-main .painting-grid {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.side-clear {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 14px;
+    background: none;
+    border: none;
+    padding: 0;
+    font-size: 13px;
+    color: #ef4444;
+    cursor: pointer;
+}
+
+.side-clear:hover {
+    text-decoration: underline;
+}
+
+.side-group {
+    border-bottom: 1px solid #e5e7eb;
+    padding: 14px 0;
+}
+
+.side-group-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    list-style: none;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #111827;
+}
+
+.side-group-title::-webkit-details-marker {
+    display: none;
+}
+
+.side-group[open] > .side-group-title .chevron {
+    transform: rotate(180deg);
+}
+
+.side-group-body {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin-top: 10px;
+    max-height: 260px;
+    overflow-y: auto;
+}
+
+.side-option {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    width: 100%;
+    padding: 5px 0;
+    background: none;
+    border: none;
+    font-size: 14px;
+    text-align: left;
+    color: #374151;
+    cursor: pointer;
+}
+
+.side-option:hover {
+    color: #111827;
+    text-decoration: underline;
+}
+
+.side-option.active {
+    font-weight: 700;
+    color: #111827;
+}
+
+.side-option-label {
+    flex: 1;
+}
+
+/* Ô tròn kiểu radio trước lựa chọn (dùng cho nhóm giá) */
+.side-radio {
+    flex-shrink: 0;
+    width: 14px;
+    height: 14px;
+    border: 1.5px solid #9ca3af;
+    border-radius: 50%;
+    background: #fff;
+    align-self: center;
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.side-option:hover .side-radio {
+    border-color: #111827;
+}
+
+.side-option.active .side-radio {
+    border-color: #ef4444;
+    background: #ef4444;
+    box-shadow: inset 0 0 0 2.5px #fff;
+}
+
+.side-option-count {
+    font-size: 12px;
+    color: #9ca3af;
+}
+
+.side-option:focus-visible,
+.side-group-title:focus-visible {
+    outline: 2px solid #111827;
+    outline-offset: 2px;
+}
+
+.side-year {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.side-year .sort-select {
+    flex: 1;
+    min-width: 0;
+    padding: 0 6px;
+}
+
+/* Phân trang */
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 32px;
+}
+
+.page-btn {
+    min-width: 38px;
+    height: 38px;
+    padding: 0 10px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    background: #fff;
+    font-size: 14px;
+    color: #374151;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s, color 0.2s;
+}
+
+.page-btn:hover:not(:disabled):not(.active) {
+    border-color: #111827;
+}
+
+.page-btn.active {
+    background: #1f2937;
+    border-color: #1f2937;
+    color: #fff;
+    font-weight: 600;
+    cursor: default;
+}
+
+.page-btn:disabled {
+    color: #d1d5db;
+    cursor: not-allowed;
+}
+
+.page-btn:focus-visible {
+    outline: 2px solid #111827;
+    outline-offset: 2px;
+}
+
+.page-dots {
+    min-width: 24px;
+    text-align: center;
+    color: #9ca3af;
+}
+
+@media (max-width: 900px) {
+    .shop-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .shop-sidebar {
+        position: static;
+        max-height: none;
+        padding-right: 0;
+    }
+
+    .shop-main .painting-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Chữ trên thẻ tranh: thể loại nhỏ, họa sĩ xám, giá đỏ đậm */
+.painting-category {
+    display: block;
+    font-size: 12px;
+    color: #6b7280;
+    margin-bottom: 4px;
+}
+
+.painting-info .painting-artist {
+    font-size: 13px;
+    font-weight: 400;
+    color: #6b7280;
+    margin-bottom: 4px;
+}
+
+.painting-info .painting-price {
+    font-size: 15px;
+    font-weight: 700;
+    color: #ef4444;
+}
+
+/* Ảnh có nhãn "Hết hàng" */
+.painting-thumb {
+    position: relative;
+}
+
+.painting-thumb.sold-out img {
+    opacity: 0.55;
+    filter: grayscale(0.6);
+}
+
+.sold-out-badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    padding: 4px 10px;
+    background: rgba(17, 24, 39, 0.88);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 600;
+    border-radius: 999px;
+}
+
+/* Màn hình trống / đang tải / lỗi */
+.empty-state {
+    text-align: center;
+    padding-top: 60px;
+    padding-bottom: 60px;
+    color: #4b5563;
+}
+
+.empty-state h2 {
+    color: #111827;
 }

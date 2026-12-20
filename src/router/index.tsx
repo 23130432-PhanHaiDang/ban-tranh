@@ -8,6 +8,7 @@ import OrdersPage from '../pages/OrdersPage';
 import LoginPage from '../pages/LoginPage';
 import RegisterPage from '../pages/RegisterPage';
 import ProtectedRoute from '../components/ProtectedRoute';
+import { categories } from '../data/categories';
 
 export default function AppRouter() {
     return (
@@ -16,10 +17,14 @@ export default function AppRouter() {
             <Route path="/" element={<HomePage />} />
 
             <Route path="/tat-ca" element={<PaintingsPage />} />
-            <Route path="/phong-canh" element={<PaintingsPage category="phong-canh" title="Tranh phong cảnh" />} />
-            <Route path="/chan-dung" element={<PaintingsPage category="chan-dung" title="Tranh chân dung" />} />
-            <Route path="/truu-tuong" element={<PaintingsPage category="truu-tuong" title="Tranh trừu tượng" />} />
-            <Route path="/tinh-vat" element={<PaintingsPage category="tinh-vat" title="Tranh tĩnh vật" />} />
+            {/* Các trang danh mục được tạo từ data/categories.ts */}
+            {categories.map((cat) => (
+                <Route
+                    key={cat.slug}
+                    path={cat.path}
+                    element={<PaintingsPage category={cat.slug} title={cat.title} />}
+                />
+            ))}
             <Route path="/tranh/:id" element={<PaintingsDetailPage />} />
 
             <Route path="/dang-nhap" element={<LoginPage />} />
