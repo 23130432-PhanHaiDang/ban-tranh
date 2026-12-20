@@ -22,8 +22,12 @@ const authSlice = createSlice({
             state.token = null;
             state.user = null;
         },
+        // Cập nhật thông tin người dùng (tên, sđt, địa chỉ) mà không đổi token
+        updateUser: (state, action: PayloadAction<User>) => {
+            state.user = action.payload;
+        },
     },
 });
 
-export const { loginSuccess, logout } = authSlice.actions;
+export const { loginSuccess, logout, updateUser } = authSlice.actions;
 export default authSlice.reducer;

@@ -65,6 +65,37 @@
     width: 100%;
 }
 
+/* Ô mật khẩu có nút con mắt */
+.password-wrap {
+    position: relative;
+    display: flex;
+}
+
+.password-wrap input {
+    width: 100%;
+    padding-right: 44px;
+}
+
+.password-toggle {
+    position: absolute;
+    top: 0;
+    right: 0;
+    height: 100%;
+    width: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: none;
+    color: #6b7280;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.password-toggle:hover {
+    color: #111827;
+}
+
 .auth-switch {
     margin: 0;
     text-align: center;

@@ -263,6 +263,14 @@ export default function Header() {
                             {menuOpen && (
                                 <div className="user-dropdown" role="menu">
                                     <Link
+                                        to="/tai-khoan"
+                                        role="menuitem"
+                                        onClick={() => setMenuOpen(false)}
+                                    >
+                                        <i className="bi bi-person-gear"></i>
+                                        Thông tin tài khoản
+                                    </Link>
+                                    <Link
                                         to="/don-hang"
                                         role="menuitem"
                                         onClick={() => setMenuOpen(false)}

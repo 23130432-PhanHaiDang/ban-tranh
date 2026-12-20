@@ -305,7 +305,9 @@
       "id": 1,
       "name": "test",
       "email": "test@gmail.com",
-      "password": "$2a$10$1xIJY048Zy0zK4qjR6fV4u91VUYVaiiK2EHTd8ei1GAAbyTKcGgpu"
+      "password": "$2a$10$6jMoarZb4T2t3Sa/JIgTBO4jNwM323AleSrghrZsRATxvvCs8hGTG",
+      "phone": "09874587965",
+      "address": "58c/14 đường 21/8"
     }
   ]
 }

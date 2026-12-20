@@ -6,6 +6,7 @@ import { api } from '../api/client';
 import type { RootState } from '../Store';
 import { loginSuccess } from '../Store/slice/authSlice';
 import type { AuthResponse } from '../types/auth';
+import PasswordInput from '../components/PasswordInput';
 import './auth.css';
 
 export default function LoginPage() {
@@ -66,8 +67,7 @@ export default function LoginPage() {
 
                 <label className="auth-field">
                     <span>Mật khẩu</span>
-                    <input
-                        type="password"
+                    <PasswordInput
                         placeholder="Nhập mật khẩu"
                         autoComplete="current-password"
                         value={password}

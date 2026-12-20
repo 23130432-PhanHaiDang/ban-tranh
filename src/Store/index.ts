@@ -10,12 +10,14 @@ export const store = configureStore({
     },
 });
 
-// Tự động lưu / xoá phiên đăng nhập trong localStorage mỗi khi state auth đổi
+// Tự động lưu / xoá phiên đăng nhập trong localStorage mỗi khi token hoặc thông tin user đổi
 let lastToken = store.getState().auth.token;
+let lastUser = store.getState().auth.user;
 store.subscribe(() => {
     const { token, user } = store.getState().auth;
-    if (token === lastToken) return;
+    if (token === lastToken && user === lastUser) return;
     lastToken = token;
+    lastUser = user;
 
     if (token && user) {
         saveAuth(token, user);

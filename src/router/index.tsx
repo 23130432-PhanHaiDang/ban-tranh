@@ -5,6 +5,7 @@ import PaintingsPage from '../pages/PaintingsPage';
 import PaintingsDetailPage from '../pages/PaintingsDetailPage';
 import CartPage from '../pages/CartPage';
 import OrdersPage from '../pages/OrdersPage';
+import ProfilePage from '../pages/ProfilePage';
 import LoginPage from '../pages/LoginPage';
 import RegisterPage from '../pages/RegisterPage';
 import ProtectedRoute from '../components/ProtectedRoute';
@@ -34,6 +35,7 @@ export default function AppRouter() {
             <Route element={<ProtectedRoute />}>
                 <Route path="/gio-hang" element={<CartPage />} />
                 <Route path="/don-hang" element={<OrdersPage />} />
+                <Route path="/tai-khoan" element={<ProfilePage />} />
             </Route>
 
             {/* Đường dẫn không tồn tại thì về trang chủ */}

@@ -6,6 +6,7 @@ import { api } from '../api/client';
 import type { RootState } from '../Store';
 import { loginSuccess } from '../Store/slice/authSlice';
 import type { AuthResponse } from '../types/auth';
+import PasswordInput from '../components/PasswordInput';
 import './auth.css';
 
 export default function RegisterPage() {
@@ -93,8 +94,7 @@ export default function RegisterPage() {
 
                 <label className="auth-field">
                     <span>Mật khẩu</span>
-                    <input
-                        type="password"
+                    <PasswordInput
                         placeholder="Ít nhất 6 ký tự"
                         autoComplete="new-password"
                         value={password}
@@ -104,8 +104,7 @@ export default function RegisterPage() {
 
                 <label className="auth-field">
                     <span>Nhập lại mật khẩu</span>
-                    <input
-                        type="password"
+                    <PasswordInput
                         placeholder="Nhập lại mật khẩu"
                         autoComplete="new-password"
                         value={confirmPassword}
