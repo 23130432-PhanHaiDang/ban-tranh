@@ -4,6 +4,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import type { RootState } from '../Store';
 import { addToCart } from '../Store/slice/cartSlice';
 import type { Painting } from '../types/painting';
+import FavoriteButton from './FavoriteButton';
 
 /* Nút "Thêm vào giỏ" (tự kiểm tra tồn kho và số lượng trong giỏ)  */
 function AddToCartButton({ painting }: { painting: Painting }) {
@@ -100,6 +101,7 @@ export default function PaintingCard({ painting, showAddToCart = false }: Painti
                         <p>{price}</p>
                     </div>
                 </Link>
+                <FavoriteButton paintingId={painting.id} />
                 <div className="home-card-actions">
                     <AddToCartButton painting={painting} />
                 </div>
@@ -109,14 +111,18 @@ export default function PaintingCard({ painting, showAddToCart = false }: Painti
 
     // Cả thẻ là một liên kết thật: mở tab mới bằng chuột giữa / chuột phải được, và dùng được bàn phím
     return (
-        <Link to={detailPath} className="painting-card painting-card-link">
-            <PaintingThumb painting={painting} />
-            <div className="painting-info">
-                <span className="painting-category">{painting.categoryName}</span>
-                <h3>{painting.title}</h3>
-                <p className="painting-artist">Họa sĩ: {painting.artist}</p>
-                <p className="painting-price">{price}</p>
-            </div>
-        </Link>
+        <div className="favorite-wrap">
+            <Link to={detailPath} className="painting-card painting-card-link">
+                <PaintingThumb painting={painting} />
+                <div className="painting-info">
+                    <span className="painting-category">{painting.categoryName}</span>
+                    <h3>{painting.title}</h3>
+                    <p className="painting-artist">Họa sĩ: {painting.artist}</p>
+                    <p className="painting-price">{price}</p>
+                </div>
+            </Link>
+            {/* Nút nằm ngoài liên kết để bấm tim không mở trang chi tiết */}
+            <FavoriteButton paintingId={painting.id} />
+        </div>
     );
 }

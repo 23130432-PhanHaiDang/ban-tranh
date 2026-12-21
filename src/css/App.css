@@ -773,6 +773,71 @@
         gap: 28px;
     }
 }
+/* ===== Nút yêu thích ===== */
+.favorite-wrap,
+.painting-card.home-card {
+    position: relative;
+}
+
+.favorite-wrap > .painting-card {
+    height: 100%;
+}
+
+.favorite-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 1;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.92);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18);
+    font-size: 17px;
+    color: #374151;
+    cursor: pointer;
+    transition: transform 0.2s, color 0.2s;
+}
+
+/* Nút đi theo thẻ khi thẻ nhấc lên lúc rê chuột */
+.favorite-wrap:hover > .favorite-btn {
+    transform: translateY(-4px);
+}
+
+.favorite-btn:hover,
+.favorite-btn.active,
+.favorite-inline.active i {
+    color: #ef4444;
+}
+
+.favorite-inline {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 20px;
+    padding: 9px 16px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    background: #fff;
+    font-size: 14px;
+    color: #374151;
+    cursor: pointer;
+}
+
+.favorite-inline:hover {
+    border-color: #ef4444;
+}
+
+.favorite-btn:focus-visible,
+.favorite-inline:focus-visible {
+    outline: 2px solid #111827;
+    outline-offset: 2px;
+}
+
 /* ===== Trang chủ: tiêu đề khu vực + "Xem tất cả" ===== */
 .section-head {
     display: flex;

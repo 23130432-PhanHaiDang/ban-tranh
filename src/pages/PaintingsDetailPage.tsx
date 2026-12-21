@@ -8,6 +8,7 @@ import RelatedPaintings from '../components/RelatedPaintings';
 import { getCategory } from '../data/categories';
 import type { Painting } from '../types/painting';
 import PaintingReviews from '../components/PaintingReviews';
+import FavoriteButton from '../components/FavoriteButton';
 
 export default function PaintingsDetailPage() {
     const { id } = useParams<{ id: string }>();
@@ -151,6 +152,8 @@ export default function PaintingsDetailPage() {
                     </div>
 
                     <p className="detail-desc">{painting.description}</p>
+
+                    <FavoriteButton paintingId={painting.id} withLabel />
 
                     {/* Khu vực mua hàng: tùy theo tình trạng kho và giỏ hàng */}
                     {soldOut ? (

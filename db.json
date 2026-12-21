@@ -409,6 +409,16 @@
       "comment": "dá",
       "createdAt": "2026-12-21T05:43:28.613Z",
       "id": 1
+    },
+    {
+      "paintingId": 16,
+      "userId": 4,
+      "userName": "pham huu thang",
+      "userEmail": "abcd@gmail.com",
+      "rating": 4,
+      "comment": "hơi xấu",
+      "createdAt": "2026-12-21T17:47:08.877Z",
+      "id": 2
     }
   ]
 }

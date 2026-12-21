@@ -1,6 +1,8 @@
 import { configureStore } from '@reduxjs/toolkit';
 import cartReducer from './slice/cartSlice';
 import authReducer from './slice/authSlice';
+import favoriteReducer from './slice/favoriteSlice';
+import { saveFavorites } from '../utils/favorites';
 import { clearStoredAuth, saveAuth } from '../utils/auth';
 import { saveCart } from '../utils/cart';
 
@@ -8,6 +10,7 @@ export const store = configureStore({
     reducer: {
         cart: cartReducer,
         auth: authReducer,
+        favorites: favoriteReducer,
     },
 });
 
@@ -34,6 +37,15 @@ store.subscribe(() => {
     if (items === lastItems) return;
     lastItems = items;
     saveCart(items);
+});
+
+// Tự động lưu danh sách yêu thích
+let lastFavorites = store.getState().favorites.byOwner;
+store.subscribe(() => {
+    const { byOwner } = store.getState().favorites;
+    if (byOwner === lastFavorites) return;
+    lastFavorites = byOwner;
+    saveFavorites(byOwner);
 });
 
 export type RootState = ReturnType<typeof store.getState>;

@@ -5,6 +5,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import type { RootState } from '../Store';
 import { logout } from '../Store/slice/authSlice';
 import { useAxios } from '../hooks/useAxios';
+import { useFavorites } from '../hooks/useFavorites';
 import type { Painting } from '../types/painting';
 import { categories } from '../data/categories';
 import { normalizeText } from '../utils/text';
@@ -43,6 +44,7 @@ export default function Header() {
     const searchRef = useRef<HTMLFormElement>(null);
 
     const user = useSelector((state: RootState) => state.auth.user);
+    const { ids: favoriteIds } = useFavorites();
 
     const cartItems = useSelector(
         (state: RootState) => state.cart.items
@@ -227,6 +229,23 @@ export default function Header() {
 
                 {/* Giỏ hàng + Tài khoản */}
                 <div className="header-actions">
+
+                    {/* Yêu thích: icon + số tranh đã thích */}
+                    <Link
+                        to="/yeu-thich"
+                        className="btn-outline icon-btn"
+                        aria-label={
+                            favoriteIds.length > 0
+                                ? `Yêu thích, ${favoriteIds.length} tranh`
+                                : 'Yêu thích'
+                        }
+                        title="Yêu thích"
+                    >
+                        <i className="bi bi-heart"></i>
+                        {favoriteIds.length > 0 && (
+                            <span className="cart-badge">{favoriteIds.length}</span>
+                        )}
+                    </Link>
 
                     {/* Giỏ hàng: chỉ icon + badge (ẩn khi giỏ trống) */}
                     <Link
