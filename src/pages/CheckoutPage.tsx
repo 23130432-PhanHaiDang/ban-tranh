@@ -6,6 +6,8 @@ import { clearCart } from '../Store/slice/cartSlice';
 import { api } from '../api/client';
 import type { NewOrder, Order } from '../types/order';
 import CheckoutSteps from '../components/CheckoutSteps';
+import { PROVINCES } from '../data/provinces';
+import ProvinceSelect from '../components/ProvinceSelect';
 
 const PAYMENT_METHODS = [
     {
@@ -153,12 +155,7 @@ export default function CheckoutPage() {
 
                     <div className="form-group">
                         <label>Tỉnh / Thành phố <span className="req">*</span></label>
-                        <input
-                            type="text"
-                            placeholder="Ví dụ: TP. Hồ Chí Minh"
-                            value={city}
-                            onChange={(e) => setCity(e.target.value)}
-                        />
+                        <ProvinceSelect value={city} onChange={setCity} options={PROVINCES} />
                     </div>
 
                     <div className="form-group">

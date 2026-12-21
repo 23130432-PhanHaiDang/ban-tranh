@@ -219,9 +219,6 @@ export default function PaintingsDetailPage() {
 
             {/* Tranh cùng danh mục (tự gọi API riêng) */}
             <RelatedPaintings category={painting.category} excludeId={painting.id} />
-
-            {/* Tranh cùng danh mục (tự gọi API riêng) */}
-            <RelatedPaintings category={painting.category} excludeId={painting.id} />
         </main>
     );
 }

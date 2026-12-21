@@ -4,13 +4,14 @@ import { Link } from 'react-router-dom';
 import axios from 'axios';
 import { api } from '../api/client';
 import type { RootState } from '../Store';
-import { updateUser } from '../Store/slice/authSlice';
+import { logout, updateUser } from '../Store/slice/authSlice';
+import { clearCart } from '../Store/slice/cartSlice';
 import { useAxios } from '../hooks/useAxios';
 import type { Order } from '../types/order';
 import type { User } from '../types/auth';
 import PasswordInput from '../components/PasswordInput';
-import './auth.css';
-import './profile.css';
+import '../css/auth.css';
+import '../css/profile.css';
 
 const PHONE_REGEX = /^(0|\+84)\d{9,10}$/;
 
@@ -36,6 +37,14 @@ export default function ProfilePage() {
     const [confirmPassword, setConfirmPassword] = useState('');
     const [savingPassword, setSavingPassword] = useState(false);
     const [passwordMsg, setPasswordMsg] = useState<Message | null>(null);
+
+    // ----- Xóa tài khoản -----
+    const [deletePassword, setDeletePassword] = useState('');
+    const [deleting, setDeleting] = useState(false);
+    const [deleteError, setDeleteError] = useState<string | null>(null);
+
+    // Khung bên phải đang hiển thị form nào
+    const [panel, setPanel] = useState<'info' | 'password' | 'delete'>('info');
 
     // Số đơn hàng đã đặt (hiển thị ở phần tóm tắt)
     const { data: orders } = useAxios<Order[]>(`/orders?userId=${user?.id}`);
@@ -133,6 +142,45 @@ export default function ProfilePage() {
         }
     };
 
+    const handleDeleteAccount = async (e: FormEvent) => {
+        e.preventDefault();
+        setDeleteError(null);
+
+        if (!deletePassword) {
+            setDeleteError('Vui lòng nhập mật khẩu để xác nhận.');
+            return;
+        }
+
+        setDeleting(true);
+        try {
+            // Xác minh mật khẩu trước khi xóa
+            await api.post('/login', { email: user.email, password: deletePassword });
+        } catch (err) {
+            setDeleting(false);
+            setDeleteError(
+                axios.isAxiosError(err) && err.response
+                    ? 'Mật khẩu không đúng.'
+                    : 'Không thể kết nối tới máy chủ.'
+            );
+            return;
+        }
+
+        if (!window.confirm('Xóa tài khoản? Đơn hàng và đánh giá của bạn cũng bị xóa, không khôi phục được.')) {
+            setDeleting(false);
+            return;
+        }
+
+        try {
+            // json-server tự xóa luôn các đơn hàng và đánh giá có userId này
+            await api.delete(`/users/${user.id}`);
+            dispatch(clearCart());
+            dispatch(logout()); // ProtectedRoute sẽ chuyển về trang đăng nhập
+        } catch {
+            setDeleting(false);
+            setDeleteError('Không thể xóa tài khoản, vui lòng thử lại.');
+        }
+    };
+
     const initial = user.name.trim().charAt(0).toUpperCase() || '?';
 
     return (
@@ -154,10 +202,28 @@ export default function ProfilePage() {
                     <Link to="/don-hang" className="btn-outline profile-orders-link">
                         <i className="bi bi-receipt"></i> Xem đơn hàng
                     </Link>
+
+                    <button
+                        type="button"
+                        className="btn-outline profile-orders-link"
+                        onClick={() => setPanel(panel === 'password' ? 'info' : 'password')}
+                    >
+                        {panel === 'password' ? 'Quay lại thông tin' : 'Đổi mật khẩu'}
+                    </button>
+
+                    <button
+                        type="button"
+                        className="btn-outline profile-orders-link"
+                        style={{ color: '#ef4444' }}
+                        onClick={() => setPanel(panel === 'delete' ? 'info' : 'delete')}
+                    >
+                        {panel === 'delete' ? 'Quay lại thông tin' : 'Xóa tài khoản'}
+                    </button>
                 </aside>
 
                 <div className="profile-forms">
                     {/* Form thông tin cá nhân */}
+                    {panel === 'info' && (
                     <form className="profile-card" onSubmit={handleProfileSubmit}>
                         <h2 className="profile-card-title">Thông tin cá nhân</h2>
 
@@ -212,8 +278,10 @@ export default function ProfilePage() {
                             {savingProfile ? 'Đang lưu...' : 'Lưu thay đổi'}
                         </button>
                     </form>
+                    )}
 
                     {/* Form đổi mật khẩu */}
+                    {panel === 'password' && (
                     <form className="profile-card" onSubmit={handlePasswordSubmit}>
                         <h2 className="profile-card-title">Đổi mật khẩu</h2>
 
@@ -259,6 +327,32 @@ export default function ProfilePage() {
                             {savingPassword ? 'Đang đổi...' : 'Đổi mật khẩu'}
                         </button>
                     </form>
+                    )}
+
+                    {/* Form xóa tài khoản */}
+                    {panel === 'delete' && (
+                    <form className="profile-card" onSubmit={handleDeleteAccount}>
+                        <h2 className="profile-card-title">Xóa tài khoản</h2>
+                        <p style={{ marginBottom: 12 }}>
+                            Tài khoản, đơn hàng và đánh giá của bạn sẽ bị xóa vĩnh viễn.
+                        </p>
+
+                        <label className="auth-field">
+                            <span>Nhập mật khẩu để xác nhận</span>
+                            <PasswordInput
+                                autoComplete="current-password"
+                                value={deletePassword}
+                                onChange={(e) => setDeletePassword(e.target.value)}
+                            />
+                        </label>
+
+                        {deleteError && <p className="auth-error">{deleteError}</p>}
+
+                        <button type="submit" className="remove-btn" disabled={deleting}>
+                            {deleting ? 'Đang xóa...' : 'Xóa tài khoản'}
+                        </button>
+                    </form>
+                    )}
                 </div>
             </div>
         </main>

@@ -1,8 +1,18 @@
+import {useState} from 'react';
 import {useNavigate} from 'react-router-dom';
+import {api} from '../api/client';
 import {useSelector} from 'react-redux';
 import type {RootState} from '../Store';
 import {useAxios} from '../hooks/useAxios';
-import type {Order} from '../types/order';
+import type {Order, OrderStatus} from '../types/order';
+import type {Painting} from '../types/painting';
+
+const STATUS_CLASS: Record<OrderStatus, string> = {
+    'Chờ xác nhận': 'status-pending',
+    'Đang giao': 'status-shipping',
+    'Hoàn thành': 'status-done',
+    'Đã hủy': 'status-cancelled',
+};
 
 export default function OrdersPage() {
     const navigate = useNavigate();
@@ -10,12 +20,46 @@ export default function OrdersPage() {
     // Chỉ lấy đơn hàng của người đang đăng nhập
     const {data, loading, error, refetch} = useAxios<Order[]>(`/orders?userId=${user?.id}`);
 
-    // Đơn mới nhất hiển thị trước
-    const orders = [...(data ?? [])].sort(
-        (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
-    );
+    // Lấy ảnh tranh theo id (đơn hàng không lưu ảnh)
+    const {data: paintings} = useAxios<Painting[]>('/paintings');
+    const images = new Map((paintings ?? []).map((p) => [p.id, p.image]));
 
-    if (loading) {
+    // Đơn mới nhất hiển thị trước
+    // Đơn đã hủy vẫn hiển thị cho đến khi người dùng bấm xóa
+    const orders = [...(data ?? [])]
+        .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
+
+    // Đơn đang được hủy hoặc xóa (để khóa nút)
+    const [busyId, setBusyId] = useState<Order['id'] | null>(null);
+
+    const handleCancel = async (id: Order['id']) => {
+        if (!window.confirm(`Hủy đơn #${id}?`)) return;
+        setBusyId(id);
+        try {
+            await api.patch(`/orders/${id}`, {status: 'Đã hủy'});
+            refetch();
+        } catch {
+            window.alert('Không thể hủy đơn. Vui lòng thử lại.');
+        } finally {
+            setBusyId(null);
+        }
+    };
+
+    const handleDelete = async (id: Order['id']) => {
+        if (!window.confirm(`Xóa đơn #${id}? Đơn sẽ không khôi phục được.`)) return;
+        setBusyId(id);
+        try {
+            await api.delete(`/orders/${id}`);
+            refetch();
+        } catch {
+            window.alert('Không thể xóa đơn. Vui lòng thử lại.');
+        } finally {
+            setBusyId(null);
+        }
+    };
+
+    // Chỉ hiện màn hình chờ ở lần tải đầu, tránh nháy trang sau khi hủy/xóa
+    if (loading && !data) {
         return (
             <main className="container main-content empty-state">
                 <p>Đang tải đơn hàng...</p>
@@ -58,7 +102,12 @@ export default function OrdersPage() {
                         style={{flexDirection: 'column', alignItems: 'stretch', gap: 8}}
                     >
                         <div style={{display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 8}}>
-                            <strong>Đơn #{order.id}</strong>
+                            <div className="order-title">
+                                <strong>Đơn #{order.id}</strong>
+                                <span className={`order-status ${STATUS_CLASS[order.status ?? 'Chờ xác nhận']}`}>
+                                    {order.status ?? 'Chờ xác nhận'}
+                                </span>
+                            </div>
                             <span>{new Date(order.createdAt).toLocaleString('vi-VN')}</span>
                         </div>
 
@@ -71,23 +120,49 @@ export default function OrdersPage() {
                             <p><strong>Ghi chú:</strong> {order.note}</p>
                         )}
 
-                        <ul style={{paddingLeft: 20}}>
+                        <ul className="order-items">
                             {order.items.map((item) => (
-                                <li key={item.paintingId}>
-                                    <span
-                                        style={{cursor: 'pointer'}}
-                                        onClick={() => navigate(`/tranh/${item.paintingId}`)}
-                                    >
-                                        {item.title}
-                                    </span>{' '}
-                                    × {item.quantity} - {(item.price * item.quantity).toLocaleString('vi-VN')}đ
+                                <li key={item.paintingId} onClick={() => navigate(`/tranh/${item.paintingId}`)}>
+                                    {images.has(item.paintingId) && (
+                                        <img src={images.get(item.paintingId)} alt={item.title} />
+                                    )}
+                                    <span className="order-item-title">
+                                        {item.title} × {item.quantity}
+                                    </span>
+                                    <span>{(item.price * item.quantity).toLocaleString('vi-VN')}đ</span>
                                 </li>
                             ))}
                         </ul>
 
-                        <p className="painting-price">
-                            Tổng cộng: {order.totalAmount.toLocaleString('vi-VN')}đ
-                        </p>
+                        <div className="order-footer">
+                            {/* Chỉ hủy được khi đơn còn chờ xác nhận */}
+                            {(order.status ?? 'Chờ xác nhận') === 'Chờ xác nhận' && (
+                                <button
+                                    type="button"
+                                    className="remove-btn"
+                                    disabled={busyId === order.id}
+                                    onClick={() => handleCancel(order.id)}
+                                >
+                                    {busyId === order.id ? 'Đang hủy...' : 'Hủy đơn'}
+                                </button>
+                            )}
+
+                            {/* Đơn đã hủy thì có thể xóa hẳn */}
+                            {order.status === 'Đã hủy' && (
+                                <button
+                                    type="button"
+                                    className="remove-btn"
+                                    disabled={busyId === order.id}
+                                    onClick={() => handleDelete(order.id)}
+                                >
+                                    {busyId === order.id ? 'Đang xóa...' : 'Xóa đơn'}
+                                </button>
+                            )}
+
+                            <p className="order-total">
+                                Tổng cộng: <span>{order.totalAmount.toLocaleString('vi-VN')}đ</span>
+                            </p>
+                        </div>
                     </div>
                 ))}
             </div>

@@ -283,23 +283,6 @@
   ],
   "orders": [
     {
-      "userId": 1,
-      "customerName": "hUy",
-      "phone": "03125484745",
-      "address": "58C",
-      "items": [
-        {
-          "paintingId": 7,
-          "title": "Sắc màu hỗn độn",
-          "price": 3100000,
-          "quantity": 1
-        }
-      ],
-      "totalAmount": 3100000,
-      "createdAt": "2026-12-19T15:35:25.831Z",
-      "id": 1
-    },
-    {
       "userId": 2,
       "customerName": "test 2",
       "phone": "9876543210",

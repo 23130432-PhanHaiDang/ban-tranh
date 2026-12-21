@@ -7,7 +7,7 @@ import type { RootState } from '../Store';
 import { loginSuccess } from '../Store/slice/authSlice';
 import type { AuthResponse } from '../types/auth';
 import PasswordInput from '../components/PasswordInput';
-import './auth.css';
+import '../css/auth.css';
 
 export default function LoginPage() {
     const dispatch = useDispatch();
