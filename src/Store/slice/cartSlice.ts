@@ -1,4 +1,6 @@
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
+import { logout } from './authSlice';
+import { getStoredCart } from '../../utils/cart';
 
 export interface CartItem {
     id: number;
@@ -14,8 +16,9 @@ interface CartState {
     items: CartItem[];
 }
 
+// Khôi phục giỏ hàng từ localStorage khi tải lại trang
 const initialState: CartState = {
-    items: [],
+    items: getStoredCart(),
 };
 
 const cartSlice = createSlice({
@@ -53,6 +56,12 @@ const cartSlice = createSlice({
         clearCart: (state) => {
             state.items = [];
         },
+    },
+    // Đăng xuất (kể cả do hết phiên) thì xóa giỏ, tránh người sau nhìn thấy
+    extraReducers: (builder) => {
+        builder.addCase(logout, (state) => {
+            state.items = [];
+        });
     },
 });
 

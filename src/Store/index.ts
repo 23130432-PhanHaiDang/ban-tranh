@@ -2,6 +2,7 @@ import { configureStore } from '@reduxjs/toolkit';
 import cartReducer from './slice/cartSlice';
 import authReducer from './slice/authSlice';
 import { clearStoredAuth, saveAuth } from '../utils/auth';
+import { saveCart } from '../utils/cart';
 
 export const store = configureStore({
     reducer: {
@@ -24,6 +25,15 @@ store.subscribe(() => {
     } else {
         clearStoredAuth();
     }
+});
+
+// Tự động lưu giỏ hàng vào localStorage mỗi khi giỏ thay đổi
+let lastItems = store.getState().cart.items;
+store.subscribe(() => {
+    const { items } = store.getState().cart;
+    if (items === lastItems) return;
+    lastItems = items;
+    saveCart(items);
 });
 
 export type RootState = ReturnType<typeof store.getState>;

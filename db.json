@@ -391,6 +391,12 @@
       "password": "$2a$10$JjA9eQOPEnmVp9Kz5PDkUe80kAur2rpb/pdsJeo8A1czScNNTtbxi",
       "name": "test 3",
       "id": 3
+    },
+    {
+      "email": "abcd@gmail.com",
+      "password": "$2a$10$8nkmRSpK9.PWWq4X6lHwm.xdYk4jeWA9Oinz/QiLTPCvMZNiaqAJG",
+      "name": "pham huu thang",
+      "id": 4
     }
   ],
   "reviews": [

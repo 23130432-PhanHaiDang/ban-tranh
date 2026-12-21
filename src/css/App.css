@@ -847,7 +847,7 @@
     transition: background 0.2s;
 }
 
-.btn-add-cart:hover {
+.btn-add-cart:hover:not(:disabled) {
     background: #111827;
 }
 
