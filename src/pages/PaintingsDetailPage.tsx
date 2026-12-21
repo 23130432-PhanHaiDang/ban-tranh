@@ -7,6 +7,7 @@ import { useAxios } from '../hooks/useAxios';
 import RelatedPaintings from '../components/RelatedPaintings';
 import { getCategory } from '../data/categories';
 import type { Painting } from '../types/painting';
+import PaintingReviews from '../components/PaintingReviews';
 
 export default function PaintingsDetailPage() {
     const { id } = useParams<{ id: string }>();
@@ -212,6 +213,12 @@ export default function PaintingsDetailPage() {
                     )}
                 </div>
             </div>
+
+            {/* Khu vực đánh giá tranh */}
+            <PaintingReviews paintingId={painting.id} paintingTitle={painting.title} />
+
+            {/* Tranh cùng danh mục (tự gọi API riêng) */}
+            <RelatedPaintings category={painting.category} excludeId={painting.id} />
 
             {/* Tranh cùng danh mục (tự gọi API riêng) */}
             <RelatedPaintings category={painting.category} excludeId={painting.id} />

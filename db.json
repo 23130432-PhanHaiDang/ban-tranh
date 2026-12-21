@@ -409,5 +409,17 @@
       "name": "test 3",
       "id": 3
     }
+  ],
+  "reviews": [
+    {
+      "paintingId": 1,
+      "userId": 3,
+      "userName": "test 3",
+      "userEmail": "test3@gmail.com",
+      "rating": 5,
+      "comment": "dá",
+      "createdAt": "2026-12-21T05:43:28.613Z",
+      "id": 1
+    }
   ]
 }

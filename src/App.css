@@ -1814,3 +1814,154 @@
         grid-template-columns: 1fr;
     }
 }
+/* ===== Khu vực Đánh giá tranh ===== */
+.reviews-section {
+    margin-top: 48px;
+    padding-top: 32px;
+    border-top: 1px solid #e5e7eb;
+}
+
+.reviews-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 16px;
+}
+
+.reviews-avg {
+    font-size: 15px;
+    font-weight: 700;
+    color: #111827;
+    background: #f3f4f6;
+    padding: 4px 10px;
+    border-radius: 999px;
+}
+
+.reviews-muted {
+    font-size: 14px;
+    color: #6b7280;
+    margin-bottom: 24px;
+}
+
+.review-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 28px;
+}
+
+.review-item {
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 16px;
+    background: #fff;
+}
+
+.review-item-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.review-stars {
+    margin-left: 10px;
+    font-size: 15px;
+    letter-spacing: 2px;
+}
+
+.star-filled {
+    color: #f59e0b;
+}
+
+.star-empty {
+    color: #d1d5db;
+}
+
+.review-meta-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.review-date {
+    font-size: 13px;
+    color: #9ca3af;
+}
+
+.review-delete-btn {
+    background: none;
+    border: none;
+    color: #ef4444;
+    font-size: 13px;
+    cursor: pointer;
+    padding: 0;
+}
+
+.review-delete-btn:hover {
+    text-decoration: underline;
+}
+
+.review-comment {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #374151;
+}
+
+.review-form-box {
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 24px;
+    background: #f9fafb;
+}
+
+.review-form-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: #111827;
+    margin-bottom: 18px;
+}
+
+.reviews-login-prompt {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+    font-size: 14px;
+    color: #4b5563;
+}
+
+.star-picker {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.star-btn {
+    background: none;
+    border: none;
+    padding: 0 2px;
+    font-size: 26px;
+    line-height: 1;
+    color: #d1d5db;
+    cursor: pointer;
+    transition: transform 0.1s, color 0.15s;
+}
+
+.star-btn:hover {
+    transform: scale(1.1);
+}
+
+.star-btn.active {
+    color: #f59e0b;
+}
+
+.star-label {
+    margin-left: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #4b5563;
+}
