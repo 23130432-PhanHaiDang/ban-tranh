@@ -332,6 +332,60 @@
       "totalAmount": 1500000,
       "createdAt": "2026-12-21T03:54:01.844Z",
       "id": 3
+    },
+    {
+      "userId": 3,
+      "customerName": "Test 3",
+      "firstName": "3",
+      "lastName": "Test",
+      "country": "Việt Nam",
+      "city": "Thanh Hóa",
+      "email": "test3@gmail.com",
+      "phone": "03636363636",
+      "address": "36 Thanh Hóa, Thanh Hóa, Việt Nam",
+      "note": "Quá tốt",
+      "paymentMethod": "Chuyển khoản qua ngân hàng",
+      "items": [
+        {
+          "paintingId": 1,
+          "title": "Biển xanh và cát vàng",
+          "price": 1500000,
+          "quantity": 2
+        },
+        {
+          "paintingId": 2,
+          "title": "Hoa anh đào mùa xuân",
+          "price": 1200000,
+          "quantity": 2
+        }
+      ],
+      "totalAmount": 5400000,
+      "createdAt": "2026-12-21T04:20:23.070Z",
+      "id": 4
+    },
+    {
+      "userId": 3,
+      "customerName": "Test 3",
+      "firstName": "3",
+      "lastName": "Test",
+      "country": "Việt Nam",
+      "city": "Trà Vinh",
+      "email": "test3@gmail.com",
+      "phone": "0912224444",
+      "address": "90 Nguyễn Du, Trà Vinh, Việt Nam",
+      "note": "Đẹp",
+      "paymentMethod": "Thanh toán khi nhận hàng (COD)",
+      "items": [
+        {
+          "paintingId": 1,
+          "title": "Biển xanh và cát vàng",
+          "price": 1500000,
+          "quantity": 1
+        }
+      ],
+      "totalAmount": 1500000,
+      "createdAt": "2026-12-21T04:26:13.117Z",
+      "id": 5
     }
   ],
   "users": [

@@ -10,6 +10,8 @@ import LoginPage from '../pages/LoginPage';
 import RegisterPage from '../pages/RegisterPage';
 import ProtectedRoute from '../components/ProtectedRoute';
 import { categories } from '../data/categories';
+import CheckoutPage from '../pages/CheckoutPage';
+import OrderReceivedPage from '../pages/OrderReceivedPage';
 
 export default function AppRouter() {
     return (
@@ -34,6 +36,8 @@ export default function AppRouter() {
             {/* ===== Trang cần đăng nhập ===== */}
             <Route element={<ProtectedRoute />}>
                 <Route path="/gio-hang" element={<CartPage />} />
+                <Route path="/thanh-toan" element={<CheckoutPage />} />
+                <Route path="/don-hang-hoan-tat/:id" element={<OrderReceivedPage />} />
                 <Route path="/don-hang" element={<OrdersPage />} />
                 <Route path="/tai-khoan" element={<ProfilePage />} />
             </Route>
