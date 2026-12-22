@@ -14,6 +14,7 @@ const navItems: { to: string; label: string; end?: boolean }[] = [
     { to: '/', label: 'Trang chủ', end: true },
     { to: '/tat-ca', label: 'Tất cả tranh' },
     ...categories.map((c) => ({ to: c.path, label: c.name })),
+    { to: '/lien-he', label: 'Liên hệ' },
 ];
 
 const MAX_SUGGESTIONS = 5;
