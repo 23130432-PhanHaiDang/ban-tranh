@@ -26,12 +26,20 @@ export default function PaintingReviews({ paintingId, paintingTitle }: PaintingR
     const [submitting, setSubmitting] = useState(false);
     const [submitError, setSubmitError] = useState<string | null>(null);
 
+    // Trạng thái sửa bình luận
+    const [editingId, setEditingId] = useState<Review['id'] | null>(null);
+    const [editRating, setEditRating] = useState(0);
+    const [editComment, setEditComment] = useState('');
+    const [editError, setEditError] = useState<string | null>(null);
+    const [saving, setSaving] = useState(false);
+
     // Đồng bộ tên/email nếu user vừa đăng nhập hoặc đổi tranh khác
     useEffect(() => {
         setRating(0);
         setHoverRating(0);
         setComment('');
         setSubmitError(null);
+        setEditingId(null);
     }, [paintingId]);
 
     useEffect(() => {
@@ -96,6 +104,39 @@ export default function PaintingReviews({ paintingId, paintingTitle }: PaintingR
         }
     };
 
+    const startEdit = (review: Review) => {
+        setEditingId(review.id);
+        setEditRating(review.rating);
+        setEditComment(review.comment);
+        setEditError(null);
+    };
+
+    const handleUpdateReview = async (e: FormEvent) => {
+        e.preventDefault();
+        if (editingId === null) return;
+
+        if (!editComment.trim()) {
+            setEditError('Vui lòng nhập nội dung nhận xét.');
+            return;
+        }
+
+        setSaving(true);
+        setEditError(null);
+        try {
+            await api.patch(`/reviews/${editingId}`, {
+                rating: editRating,
+                comment: editComment.trim(),
+                updatedAt: new Date().toISOString(),
+            });
+            setEditingId(null);
+            refetch();
+        } catch {
+            setEditError('Không thể cập nhật đánh giá. Vui lòng thử lại sau.');
+        } finally {
+            setSaving(false);
+        }
+    };
+
     const displayRating = hoverRating || rating;
 
     return (
@@ -139,19 +180,77 @@ export default function PaintingReviews({ paintingId, paintingTitle }: PaintingR
                                 <div className="review-meta-right">
                                     <span className="review-date">
                                         {new Date(rev.createdAt).toLocaleDateString('vi-VN')}
+                                        {rev.updatedAt && ' (đã chỉnh sửa)'}
                                     </span>
+                                    {user && user.id === rev.userId && editingId !== rev.id && (
+                                        <button
+                                            type="button"
+                                            className="review-delete-btn"
+                                            style={{ color: '#2563eb' }}
+                                            onClick={() => startEdit(rev)}
+                                            aria-label="Sửa đánh giá"
+                                            title="Sửa"
+                                        >
+                                            <i className="bi bi-pencil-square" style={{ fontSize: 16 }}></i>
+                                        </button>
+                                    )}
                                     {user && user.id === rev.userId && (
                                         <button
                                             type="button"
                                             className="review-delete-btn"
                                             onClick={() => handleDeleteReview(rev.id)}
+                                            aria-label="Xóa đánh giá"
+                                            title="Xóa"
                                         >
-                                            Xóa
+                                            <i className="bi bi-trash" style={{ fontSize: 16 }}></i>
                                         </button>
                                     )}
                                 </div>
                             </div>
-                            <p className="review-comment">{rev.comment}</p>
+                            {editingId === rev.id ? (
+                                <form onSubmit={handleUpdateReview} style={{ marginTop: 8 }}>
+                                    <div className="star-picker">
+                                        {[1, 2, 3, 4, 5].map((star) => (
+                                            <button
+                                                key={star}
+                                                type="button"
+                                                className={`star-btn ${star <= editRating ? 'active' : ''}`}
+                                                onClick={() => setEditRating(star)}
+                                                aria-label={`Chọn ${star} sao`}
+                                            >
+                                                ★
+                                            </button>
+                                        ))}
+                                    </div>
+                                    <div className="form-group">
+                                        <textarea
+                                            rows={3}
+                                            value={editComment}
+                                            onChange={(e) => setEditComment(e.target.value)}
+                                            aria-label="Nội dung nhận xét"
+                                            autoFocus
+                                        />
+                                    </div>
+                                    {editError && (
+                                        <p style={{ color: '#dc2626', fontSize: 14, marginBottom: 8 }}>{editError}</p>
+                                    )}
+                                    <div style={{ display: 'flex', gap: 8 }}>
+                                        <button type="submit" className="btn-primary" disabled={saving}>
+                                            {saving ? 'Đang lưu...' : 'Lưu'}
+                                        </button>
+                                        <button
+                                            type="button"
+                                            className="review-delete-btn"
+                                            onClick={() => setEditingId(null)}
+                                            disabled={saving}
+                                        >
+                                            Hủy
+                                        </button>
+                                    </div>
+                                </form>
+                            ) : (
+                                <p className="review-comment">{rev.comment}</p>
+                            )}
                         </div>
                     ))}
                 </div>

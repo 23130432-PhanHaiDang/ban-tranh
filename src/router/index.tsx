@@ -31,7 +31,6 @@ export default function AppRouter() {
                 />
             ))}
             <Route path="/tranh/:id" element={<PaintingsDetailPage />} />
-            <Route path="/yeu-thich" element={<FavoritesPage />} />
             <Route path="/lien-he" element={<ContactPage />} />
 
             <Route path="/dang-nhap" element={<LoginPage />} />
@@ -39,6 +38,7 @@ export default function AppRouter() {
 
             {/* ===== Trang cần đăng nhập ===== */}
             <Route element={<ProtectedRoute />}>
+                <Route path="/yeu-thich" element={<FavoritesPage />} />
                 <Route path="/gio-hang" element={<CartPage />} />
                 <Route path="/thanh-toan" element={<CheckoutPage />} />
                 <Route path="/don-hang-hoan-tat/:id" element={<OrderReceivedPage />} />
