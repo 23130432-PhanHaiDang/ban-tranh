@@ -24,7 +24,7 @@ export default function RelatedPaintings({ category, excludeId }: RelatedPaintin
             <h2 className="section-title">Tranh cùng thể loại</h2>
             <div className="painting-grid">
                 {data.map((item) => (
-                    <PaintingCard key={item.id} painting={item} />
+                    <PaintingCard key={item.id} painting={item} showAddToCart />
                 ))}
             </div>
         </section>
