@@ -101,9 +101,9 @@ export default function PaintingCard({ painting, showAddToCart = false }: Painti
                         <p>{price}</p>
                     </div>
                 </Link>
-                <FavoriteButton paintingId={painting.id} />
                 <div className="home-card-actions">
                     <AddToCartButton painting={painting} />
+                    <FavoriteButton paintingId={painting.id} />
                 </div>
             </div>
         );

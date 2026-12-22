@@ -941,11 +941,31 @@
 }
 
 .home-card-actions {
+    display: flex;
+    align-items: stretch;
+    gap: 8px;
     padding: 0 12px 12px;
 }
 
+/* Nút tim nằm cạnh nút thêm vào giỏ (không đè lên ảnh) */
+.home-card-actions .favorite-btn {
+    position: static;
+    flex-shrink: 0;
+    width: 38px;
+    height: 38px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    background: #fff;
+    box-shadow: none;
+}
+
+.home-card-actions .favorite-btn:hover {
+    border-color: #ef4444;
+}
+
 .btn-add-cart {
-    width: 100%;
+    flex: 1;
+    min-width: 0;
     padding: 9px 0;
     background: #1f2937;
     color: #fff;

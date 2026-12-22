@@ -467,7 +467,7 @@ export default function PaintingsPage({ category, title = 'Tất cả tranh' }: 
                         <>
                             <div className="painting-grid">
                                 {pagePaintings.map((item) => (
-                                    <PaintingCard key={item.id} painting={item} />
+                                    <PaintingCard key={item.id} painting={item} showAddToCart />
                                 ))}
                             </div>
 

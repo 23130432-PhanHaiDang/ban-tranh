@@ -230,22 +230,24 @@ export default function Header() {
                 {/* Giỏ hàng + Tài khoản */}
                 <div className="header-actions">
 
-                    {/* Yêu thích: icon + số tranh đã thích */}
-                    <Link
-                        to="/yeu-thich"
-                        className="btn-outline icon-btn"
-                        aria-label={
-                            favoriteIds.length > 0
-                                ? `Yêu thích, ${favoriteIds.length} tranh`
-                                : 'Yêu thích'
-                        }
-                        title="Yêu thích"
-                    >
-                        <i className="bi bi-heart"></i>
-                        {favoriteIds.length > 0 && (
-                            <span className="cart-badge">{favoriteIds.length}</span>
-                        )}
-                    </Link>
+                    {/* Yêu thích: khách chưa đăng nhập dùng icon, đã đăng nhập thì nằm trong menu tài khoản */}
+                    {!user && (
+                        <Link
+                            to="/yeu-thich"
+                            className="btn-outline icon-btn"
+                            aria-label={
+                                favoriteIds.length > 0
+                                    ? `Yêu thích, ${favoriteIds.length} tranh`
+                                    : 'Yêu thích'
+                            }
+                            title="Yêu thích"
+                        >
+                            <i className="bi bi-heart"></i>
+                            {favoriteIds.length > 0 && (
+                                <span className="cart-badge">{favoriteIds.length}</span>
+                            )}
+                        </Link>
+                    )}
 
                     {/* Giỏ hàng: chỉ icon + badge (ẩn khi giỏ trống) */}
                     <Link
@@ -296,6 +298,17 @@ export default function Header() {
                                     >
                                         <i className="bi bi-receipt"></i>
                                         Đơn hàng của tôi
+                                    </Link>
+                                    <Link
+                                        to="/yeu-thich"
+                                        role="menuitem"
+                                        onClick={() => setMenuOpen(false)}
+                                    >
+                                        <i className="bi bi-heart"></i>
+                                        Tranh yêu thích
+                                        {favoriteIds.length > 0 && (
+                                            <span className="badge">{favoriteIds.length}</span>
+                                        )}
                                     </Link>
                                     <div className="user-dropdown-divider"></div>
                                     <button
