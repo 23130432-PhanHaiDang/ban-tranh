@@ -2,12 +2,16 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useAxios } from '../hooks/useAxios';
 import PaintingCard from '../components/PaintingCard';
 import type { Painting } from '../types/painting';
-import { categories } from '../data/categories';
 
-// Tranh nổi bật: 4 tác phẩm giá trị cao nhất
-const FEATURED_PARAMS = { _sort: 'price', _order: 'desc', _limit: 4 };
-// Tranh mới nhất: 4 tác phẩm có id lớn nhất (thêm vào sau cùng)
-const NEWEST_PARAMS = { _sort: 'id', _order: 'desc', _limit: 4 };
+// Bức tranh dùng làm ảnh nền banner (chọn bức có ảnh nét và ngang)
+const HERO_PAINTING_ID = 3;
+
+// Số tranh mỗi khu vực trên trang chủ (8 = 2 hàng x 4 cột)
+const HOME_LIMIT = 8;
+// Tranh nổi bật: các tác phẩm giá trị cao nhất
+const FEATURED_PARAMS = { _sort: 'price', _order: 'desc', _limit: HOME_LIMIT };
+// Tranh mới nhất: các tác phẩm có id lớn nhất (thêm vào sau cùng)
+const NEWEST_PARAMS = { _sort: 'id', _order: 'desc', _limit: HOME_LIMIT };
 
 /* ---------- Một khu vực tranh: tiêu đề + "Xem tất cả" + lưới tranh ---------- */
 interface PaintingSectionProps {
@@ -59,33 +63,53 @@ function PaintingSection({ title, params, viewAllTo = '/tat-ca' }: PaintingSecti
 
 export default function HomePage() {
     const navigate = useNavigate();
+    // Không tải được (lỗi mạng, tranh bị xóa) thì banner tự về nền đen trơn
+    const { data: heroPainting } = useAxios<Painting>(`/paintings/${HERO_PAINTING_ID}`);
 
     return (
         <main className="container main-content">
             {/* 1. Hero Banner */}
-            <section className="hero-banner">
+            <section
+                className="hero-banner"
+                style={
+                    heroPainting?.image
+                        ? {
+                              backgroundImage: `linear-gradient(rgba(17, 24, 39, 0.62), rgba(17, 24, 39, 0.62)), url("${heroPainting.image}")`,
+                          }
+                        : undefined
+                }
+            >
                 <h1>Nghệ thuật cho không gian của bạn</h1>
-                <p>Những bức tranh độc bản từ các họa sĩ Việt Nam.</p>
-                <button className="hero-btn" onClick={() => navigate('/tat-ca')}>Khám phá ngay</button>
-            </section>
-
-            {/* 2. Danh mục tranh */}
-            <section className="section">
-                <h2 className="section-title">Danh mục tranh</h2>
-                <div className="category-grid">
-                    {categories.map((cat) => (
-                        <Link key={cat.path} to={cat.path} className="category-card">
-                            {cat.name}
-                        </Link>
-                    ))}
+                <p>Tranh nghệ thuật chọn lọc từ các họa sĩ Việt Nam.</p>
+                <div className="hero-actions">
+                    <button className="hero-btn" onClick={() => navigate('/tat-ca')}>
+                        Khám phá ngay
+                    </button>
+                    <button className="hero-btn hero-btn-outline" onClick={() => navigate('/tat-ca?sort=newest')}>
+                        Xem tranh mới
+                    </button>
                 </div>
+
+                {heroPainting?.image && (
+                    <Link to={`/tranh/${heroPainting.id}`} className="hero-credit">
+                        Trên nền: “{heroPainting.title}” · {heroPainting.artist}
+                    </Link>
+                )}
             </section>
 
-            {/* 3. Tranh nổi bật */}
-            <PaintingSection title="Tranh nổi bật" params={FEATURED_PARAMS} />
+            {/* 2. Tranh nổi bật */}
+            <PaintingSection
+                title="Tranh nổi bật"
+                params={FEATURED_PARAMS}
+                viewAllTo="/tat-ca?sort=price-desc"
+            />
 
-            {/* 4. Tranh mới nhất */}
-            <PaintingSection title="Tranh mới nhất" params={NEWEST_PARAMS} />
+            {/* 3. Tranh mới nhất */}
+            <PaintingSection
+                title="Tranh mới nhất"
+                params={NEWEST_PARAMS}
+                viewAllTo="/tat-ca?sort=newest"
+            />
         </main>
     );
 }
