@@ -9,6 +9,8 @@ import { getCategory } from '../data/categories';
 import type { Painting } from '../types/painting';
 import PaintingReviews from '../components/PaintingReviews';
 import FavoriteButton from '../components/FavoriteButton';
+import PriceTag from '../components/PriceTag';
+import { getDiscountPercent, getSalePrice } from '../utils/price';
 
 export default function PaintingsDetailPage() {
     const { id } = useParams<{ id: string }>();
@@ -83,7 +85,8 @@ export default function PaintingsDetailPage() {
             addToCart({
                 id: painting.id,
                 title: painting.title,
-                price: painting.price,
+                price: getSalePrice(painting),
+                originalPrice: painting.price,
                 image: painting.image,
                 artist: painting.artist,
                 quantity: selectedQuantity,
@@ -134,7 +137,12 @@ export default function PaintingsDetailPage() {
                 <div className="detail-info">
                     <span className="painting-category">{painting.categoryName}</span>
                     <h1 className="detail-title">{painting.title}</h1>
-                    <p className="detail-price">{painting.price.toLocaleString('vi-VN')}đ</p>
+                    <p className="detail-price">
+                        <PriceTag painting={painting} />
+                        {getDiscountPercent(painting) > 0 && (
+                            <span className="discount-pill">-{getDiscountPercent(painting)}%</span>
+                        )}
+                    </p>
 
                     <div className="detail-specs">
                         <p><strong>Họa sĩ:</strong> {painting.artist}</p>

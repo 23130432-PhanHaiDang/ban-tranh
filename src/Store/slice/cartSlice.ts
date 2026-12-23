@@ -5,7 +5,8 @@ import { getStoredCart } from '../../utils/cart';
 export interface CartItem {
     id: number;
     title: string;
-    price: number;
+    price: number; // giá bán (đã trừ khuyến mãi)
+    originalPrice?: number; // giá gốc, dùng để hiện gạch ngang
     image: string;
     artist: string;
     quantity: number;
@@ -52,6 +53,15 @@ const cartSlice = createSlice({
         removeFromCart: (state, action: PayloadAction<number>) => {
             state.items = state.items.filter((item) => item.id !== action.payload);
         },
+        // Cập nhật giá trong giỏ theo giá hiện tại của cửa hàng
+        syncPrices: (state, action: PayloadAction<{ id: number; price: number; originalPrice: number }[]>) => {
+            state.items.forEach((item) => {
+                const latest = action.payload.find((p) => p.id === item.id);
+                if (!latest) return;
+                item.price = latest.price;
+                item.originalPrice = latest.originalPrice;
+            });
+        },
         // 4. Xóa sạch giỏ hàng sau khi đặt hàng
         clearCart: (state) => {
             state.items = [];
@@ -65,5 +75,5 @@ const cartSlice = createSlice({
     },
 });
 
-export const { addToCart, updateQuantity, removeFromCart, clearCart } = cartSlice.actions;
+export const { addToCart, updateQuantity, removeFromCart, syncPrices, clearCart } = cartSlice.actions;
 export default cartSlice.reducer;

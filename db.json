@@ -5,6 +5,7 @@
       "id": 1,
       "title": "Biển xanh và cát vàng",
       "price": 1500000,
+      "discountPercent": 15,
       "category": "phong-canh",
       "categoryName": "Phong cảnh",
       "artist": "Nguyễn Văn A",
@@ -47,6 +48,7 @@
       "id": 4,
       "title": "Phố chiều hoàng hôn",
       "price": 1800000,
+      "discountPercent": 20,
       "category": "truu-tuong",
       "categoryName": "Trừu tượng",
       "artist": "Phạm Minh D",
@@ -89,6 +91,7 @@
       "id": 7,
       "title": "Sắc màu hỗn độn",
       "price": 3100000,
+      "discountPercent": 25,
       "category": "truu-tuong",
       "categoryName": "Trừu tượng",
       "artist": "Phạm Minh D",
@@ -131,6 +134,7 @@
       "id": 10,
       "title": "Thác nước rừng sâu",
       "price": 3400000,
+      "discountPercent": 10,
       "category": "phong-canh",
       "categoryName": "Phong cảnh",
       "artist": "Nguyễn Văn A",
@@ -187,6 +191,7 @@
       "id": 14,
       "title": "Cô gái áo trắng",
       "price": 2800000,
+      "discountPercent": 30,
       "category": "chan-dung",
       "categoryName": "Chân dung",
       "artist": "Hoàng Lan",
@@ -243,6 +248,7 @@
       "id": 18,
       "title": "Dòng chảy xanh",
       "price": 1450000,
+      "discountPercent": 20,
       "category": "truu-tuong",
       "categoryName": "Trừu tượng",
       "artist": "Phạm Minh D",
@@ -280,6 +286,54 @@
       "material": "Acrylic trên vải canvas",
       "year": 2025,
       "stock": 12
+    }
+  ],
+  "vouchers": [
+    {
+      "id": 1,
+      "code": "WELCOME10",
+      "description": "Chào mừng khách mới, giảm 10% cho đơn từ 1 triệu",
+      "type": "percent",
+      "value": 10,
+      "minOrder": 1000000,
+      "maxDiscount": 300000,
+      "expiresAt": "2027-12-31T23:59:59",
+      "active": true,
+      "public": true
+    },
+    {
+      "id": 2,
+      "code": "TET2027",
+      "description": "Quà Tết 2027, giảm 15% cho đơn từ 3 triệu",
+      "type": "percent",
+      "value": 15,
+      "minOrder": 3000000,
+      "maxDiscount": 1000000,
+      "expiresAt": "2027-02-28T23:59:59",
+      "active": true,
+      "public": true
+    },
+    {
+      "id": 3,
+      "code": "GIAM200K",
+      "description": "Giảm thẳng 200.000đ cho đơn từ 2 triệu",
+      "type": "fixed",
+      "value": 200000,
+      "minOrder": 2000000,
+      "expiresAt": "2027-12-31T23:59:59",
+      "active": true,
+      "public": true
+    },
+    {
+      "id": 4,
+      "code": "OLD2025",
+      "description": "Mã đã hết hạn, dùng để thử thông báo lỗi",
+      "type": "percent",
+      "value": 50,
+      "minOrder": 0,
+      "expiresAt": "2025-12-31T23:59:59",
+      "active": true,
+      "public": false
     }
   ],
   "orders": [

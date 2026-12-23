@@ -5,6 +5,8 @@ import type { RootState } from '../Store';
 import { addToCart } from '../Store/slice/cartSlice';
 import type { Painting } from '../types/painting';
 import FavoriteButton from './FavoriteButton';
+import PriceTag from './PriceTag';
+import { getDiscountPercent, getSalePrice } from '../utils/price';
 
 /* Nút "Thêm vào giỏ" (tự kiểm tra tồn kho và số lượng trong giỏ)  */
 function AddToCartButton({ painting }: { painting: Painting }) {
@@ -28,7 +30,8 @@ function AddToCartButton({ painting }: { painting: Painting }) {
             addToCart({
                 id: painting.id,
                 title: painting.title,
-                price: painting.price,
+                price: getSalePrice(painting),
+                originalPrice: painting.price,
                 image: painting.image,
                 artist: painting.artist,
                 quantity: 1,
@@ -69,10 +72,12 @@ function AddToCartButton({ painting }: { painting: Painting }) {
 /*  Ảnh tranh (có nhãn "Hết hàng" khi stock = 0) */
 function PaintingThumb({ painting }: { painting: Painting }) {
     const soldOut = painting.stock <= 0;
+    const discount = getDiscountPercent(painting);
     return (
         <div className={`painting-thumb ${soldOut ? 'sold-out' : ''}`}>
             <img src={painting.image} alt={painting.title} loading="lazy" />
             {soldOut && <span className="sold-out-badge">Hết hàng</span>}
+            {!soldOut && discount > 0 && <span className="discount-badge">-{discount}%</span>}
         </div>
     );
 }
@@ -86,7 +91,6 @@ interface PaintingCardProps {
 
 export default function PaintingCard({ painting, showAddToCart = false }: PaintingCardProps) {
     const detailPath = `/tranh/${painting.id}`;
-    const price = `${painting.price.toLocaleString('vi-VN')}đ`;
 
     if (showAddToCart) {
         return (
@@ -98,7 +102,9 @@ export default function PaintingCard({ painting, showAddToCart = false }: Painti
                         <h3>{painting.title}</h3>
                         <span className="home-card-artist">Họa sĩ: {painting.artist}</span>
                         <span className="home-card-size">{painting.size}</span>
-                        <p>{price}</p>
+                        <p>
+                            <PriceTag painting={painting} />
+                        </p>
                     </div>
                 </Link>
                 <div className="home-card-actions">
@@ -118,7 +124,9 @@ export default function PaintingCard({ painting, showAddToCart = false }: Painti
                     <span className="painting-category">{painting.categoryName}</span>
                     <h3>{painting.title}</h3>
                     <p className="painting-artist">Họa sĩ: {painting.artist}</p>
-                    <p className="painting-price">{price}</p>
+                    <p className="painting-price">
+                        <PriceTag painting={painting} />
+                    </p>
                 </div>
             </Link>
             {/* Nút nằm ngoài liên kết để bấm tim không mở trang chi tiết */}

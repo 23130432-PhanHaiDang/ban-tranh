@@ -4,6 +4,7 @@ import { useAxios } from '../hooks/useAxios';
 import PaintingCard from '../components/PaintingCard';
 import { categories, getCategory } from '../data/categories';
 import { normalizeText } from '../utils/text';
+import { getSalePrice } from '../utils/price';
 import { getSizeGroup, SIZE_GROUPS, type SizeGroup } from '../utils/size';
 import type { Painting } from '../types/painting';
 
@@ -207,7 +208,7 @@ export default function PaintingsPage({ category, title = 'Tất cả tranh' }: 
         const matchStatus =
             !activeStatus || (activeStatus === 'available' ? item.stock > 0 : item.stock <= 0);
         const matchSize = !activeSize || getSizeGroup(item.size) === (activeSize as SizeGroup);
-        const matchPrice = !activePriceRange || inPriceRange(item.price, activePriceRange);
+        const matchPrice = !activePriceRange || inPriceRange(getSalePrice(item), activePriceRange);
 
         return (
             matchCategory &&
@@ -225,9 +226,9 @@ export default function PaintingsPage({ category, title = 'Tất cả tranh' }: 
     const sortedPaintings = [...filteredPaintings].sort((a, b) => {
         switch (sortOrder) {
             case 'price-asc':
-                return a.price - b.price;
+                return getSalePrice(a) - getSalePrice(b);
             case 'price-desc':
-                return b.price - a.price;
+                return getSalePrice(b) - getSalePrice(a);
             case 'newest':
                 return b.id - a.id;
             case 'name':
@@ -304,7 +305,7 @@ export default function PaintingsPage({ category, title = 'Tất cả tranh' }: 
 
                     <FilterGroup title="Tìm theo giá">
                         {PRICE_RANGES.map((range) => {
-                            const count = countWhere((p) => inPriceRange(p.price, range));
+                            const count = countWhere((p) => inPriceRange(getSalePrice(p), range));
                             // Ẩn khoảng giá không có tranh nào (trừ khi đang được chọn)
                             if (count === 0 && activePrice !== range.value) return null;
                             return (

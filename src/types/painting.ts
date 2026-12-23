@@ -5,7 +5,8 @@ export type { PaintingCategory };
 export interface Painting {
     id: number;
     title: string;
-    price: number;
+    price: number; // giá gốc
+    discountPercent?: number; // % giảm giá (không có hoặc 0 = không khuyến mãi)
     category: PaintingCategory;
     categoryName: string;
     artist: string;

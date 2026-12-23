@@ -4,6 +4,7 @@ import { categories } from '../data/categories';
 const quickLinks = [
 	{ to: '/', label: 'Trang chủ' },
 	{ to: '/tat-ca', label: 'Tất cả tranh' },
+	{ to: '/khuyen-mai', label: 'Khuyến mãi' },
 	...categories.map((c) => ({ to: c.path, label: c.name })),
 ];
 

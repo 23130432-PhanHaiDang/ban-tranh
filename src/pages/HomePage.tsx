@@ -13,6 +13,9 @@ const FEATURED_PARAMS = { _sort: 'price', _order: 'desc', _limit: HOME_LIMIT };
 // Tranh mới nhất: các tác phẩm có id lớn nhất (thêm vào sau cùng)
 const NEWEST_PARAMS = { _sort: 'id', _order: 'desc', _limit: HOME_LIMIT };
 
+// Tranh đang khuyến mãi: mức giảm cao nhất đứng đầu
+const SALE_PARAMS = { discountPercent_gte: 1, _sort: 'discountPercent', _order: 'desc', _limit: 4 };
+
 /* ---------- Một khu vực tranh: tiêu đề + "Xem tất cả" + lưới tranh ---------- */
 interface PaintingSectionProps {
     title: string;
@@ -96,6 +99,9 @@ export default function HomePage() {
                     </Link>
                 )}
             </section>
+
+            {/* Đang khuyến mãi */}
+            <PaintingSection title="Đang khuyến mãi" params={SALE_PARAMS} viewAllTo="/khuyen-mai" />
 
             {/* 2. Tranh nổi bật */}
             <PaintingSection

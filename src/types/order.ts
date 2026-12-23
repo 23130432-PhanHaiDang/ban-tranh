@@ -20,6 +20,9 @@ export interface NewOrder {
     note?: string;
     paymentMethod?: string;
     items: OrderItem[];
+    subtotal?: number; // tạm tính trước khi áp mã giảm giá
+    voucherCode?: string; // mã giảm giá đã dùng
+    discountAmount?: number; // số tiền được giảm nhờ mã
     totalAmount: number;
     createdAt: string;
     status?: OrderStatus; // chưa có thì coi là 'Chờ xác nhận'

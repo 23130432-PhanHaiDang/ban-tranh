@@ -3,11 +3,13 @@ import { useNavigate } from 'react-router-dom';
 import type { RootState } from '../Store';
 import { removeFromCart, updateQuantity } from '../Store/slice/cartSlice';
 import CheckoutSteps from '../components/CheckoutSteps';
+import { useSyncCartPrices } from '../hooks/useSyncCartPrices';
 
 export default function CartPage() {
     const dispatch = useDispatch();
     const navigate = useNavigate();
     const cartItems = useSelector((state: RootState) => state.cart.items);
+    useSyncCartPrices();
 
     const totalAmount = cartItems.reduce((sum, item) => sum + item.price * item.quantity, 0);
 
@@ -63,6 +65,9 @@ export default function CartPage() {
 
                                 <div className="cart-item-price">
                                     {item.price.toLocaleString('vi-VN')}đ
+                                    {item.originalPrice !== undefined && item.originalPrice > item.price && (
+                                        <del className="old-price">{item.originalPrice.toLocaleString('vi-VN')}đ</del>
+                                    )}
                                 </div>
 
                                 <div className="quantity-box">

@@ -8,6 +8,9 @@ import type { NewOrder, Order } from '../types/order';
 import CheckoutSteps from '../components/CheckoutSteps';
 import { PROVINCES } from '../data/provinces';
 import ProvinceSelect from '../components/ProvinceSelect';
+import { useSyncCartPrices } from '../hooks/useSyncCartPrices';
+import type { Voucher } from '../types/voucher';
+import { checkVoucher, formatPrice } from '../utils/price';
 
 const PAYMENT_METHODS = [
     {
@@ -41,7 +44,19 @@ export default function CheckoutPage() {
     const [submitting, setSubmitting] = useState(false);
     const [submitError, setSubmitError] = useState<string | null>(null);
 
-    const totalAmount = cartItems.reduce((sum, item) => sum + item.price * item.quantity, 0);
+    // Mã giảm giá
+    const [voucherInput, setVoucherInput] = useState('');
+    const [voucher, setVoucher] = useState<Voucher | null>(null);
+    const [voucherError, setVoucherError] = useState<string | null>(null);
+    const [checkingVoucher, setCheckingVoucher] = useState(false);
+
+    const { syncing } = useSyncCartPrices();
+
+    const subtotal = cartItems.reduce((sum, item) => sum + item.price * item.quantity, 0);
+    // Tính lại mỗi lần hiển thị, phòng khi giỏ hàng thay đổi làm mã không còn hợp lệ
+    const voucherCheck = voucher ? checkVoucher(voucher, subtotal) : null;
+    const discountAmount = voucherCheck?.ok ? voucherCheck.discount : 0;
+    const totalAmount = subtotal - discountAmount;
 
     if (cartItems.length === 0) {
         return (
@@ -56,12 +71,44 @@ export default function CheckoutPage() {
         );
     }
 
+    const applyVoucher = async () => {
+        const code = voucherInput.trim().toUpperCase();
+        if (!code) {
+            setVoucherError('Vui lòng nhập mã giảm giá.');
+            return;
+        }
+
+        setCheckingVoucher(true);
+        setVoucherError(null);
+        try {
+            const res = await api.get<Voucher[]>('/vouchers', { params: { code } });
+            const found = res.data[0];
+            const result = checkVoucher(found, subtotal);
+            if (result.ok) {
+                setVoucher(found);
+                setVoucherInput('');
+            } else {
+                setVoucher(null);
+                setVoucherError(result.message);
+            }
+        } catch {
+            setVoucherError('Không kiểm tra được mã. Hãy thử lại.');
+        } finally {
+            setCheckingVoucher(false);
+        }
+    };
+
     const handlePlaceOrder = async (e: FormEvent) => {
         e.preventDefault();
         if (!user) return;
 
         if (!lastName.trim() || !firstName.trim() || !address.trim() || !city.trim() || !phone.trim() || !email.trim()) {
             setSubmitError('Vui lòng điền đầy đủ các trường bắt buộc (*).');
+            return;
+        }
+
+        if (voucherCheck && !voucherCheck.ok) {
+            setSubmitError(`${voucherCheck.message} Hãy bỏ mã hoặc chọn mã khác.`);
             return;
         }
 
@@ -86,6 +133,8 @@ export default function CheckoutPage() {
                 price: item.price,
                 quantity: item.quantity,
             })),
+            subtotal,
+            ...(voucher && discountAmount > 0 ? { voucherCode: voucher.code, discountAmount } : {}),
             totalAmount,
             createdAt: new Date().toISOString(),
         };
@@ -212,8 +261,15 @@ export default function CheckoutPage() {
 
                         <div className="review-row">
                             <span><strong>Tạm tính</strong></span>
-                            <span className="review-price">{totalAmount.toLocaleString('vi-VN')}đ</span>
+                            <span className="review-price">{formatPrice(subtotal)}</span>
                         </div>
+
+                        {voucher && discountAmount > 0 && (
+                            <div className="review-row">
+                                <span><strong>Giảm giá ({voucher.code})</strong></span>
+                                <span className="discount-text">-{formatPrice(discountAmount)}</span>
+                            </div>
+                        )}
 
                         <div className="review-row">
                             <span><strong>Phí vận chuyển</strong></span>
@@ -224,6 +280,39 @@ export default function CheckoutPage() {
                             <span>Tổng</span>
                             <span>{totalAmount.toLocaleString('vi-VN')}đ</span>
                         </div>
+                    </div>
+
+                    <div className="voucher-box">
+                        <label htmlFor="voucher">Mã giảm giá</label>
+                        <div className="voucher-input">
+                            <input
+                                id="voucher"
+                                type="text"
+                                placeholder="Nhập mã, ví dụ WELCOME10"
+                                value={voucherInput}
+                                onChange={(e) => setVoucherInput(e.target.value)}
+                                onKeyDown={(e) => {
+                                    // Enter ở ô này là áp mã, không phải đặt hàng
+                                    if (e.key === 'Enter') {
+                                        e.preventDefault();
+                                        applyVoucher();
+                                    }
+                                }}
+                            />
+                            <button type="button" className="btn-secondary" onClick={applyVoucher} disabled={checkingVoucher}>
+                                {checkingVoucher ? '...' : 'Áp dụng'}
+                            </button>
+                        </div>
+                        {voucherError && <p className="voucher-error">{voucherError}</p>}
+                        {voucherCheck && !voucherCheck.ok && <p className="voucher-error">{voucherCheck.message}</p>}
+                        {voucher && (
+                            <p className="voucher-applied">
+                                Mã <strong>{voucher.code}</strong>{' '}
+                                <button type="button" className="clear-search" onClick={() => setVoucher(null)}>
+                                    (Bỏ mã)
+                                </button>
+                            </p>
+                        )}
                     </div>
 
                     <div className="payment-methods">
@@ -253,7 +342,7 @@ export default function CheckoutPage() {
                         type="submit"
                         className="btn-primary"
                         style={{ width: '100%', padding: '14px 20px', fontSize: 15 }}
-                        disabled={submitting}
+                        disabled={submitting || syncing || checkingVoucher}
                     >
                         {submitting ? 'ĐANG XỬ LÝ...' : 'ĐẶT HÀNG'}
                     </button>

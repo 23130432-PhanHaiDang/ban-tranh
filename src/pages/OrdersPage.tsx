@@ -120,6 +120,13 @@ export default function OrdersPage() {
                             <p><strong>Ghi chú:</strong> {order.note}</p>
                         )}
 
+                        {order.voucherCode && (
+                            <p>
+                                <strong>Mã giảm giá:</strong> {order.voucherCode} (-
+                                {(order.discountAmount ?? 0).toLocaleString('vi-VN')}đ)
+                            </p>
+                        )}
+
                         <ul className="order-items">
                             {order.items.map((item) => (
                                 <li key={item.paintingId} onClick={() => navigate(`/tranh/${item.paintingId}`)}>

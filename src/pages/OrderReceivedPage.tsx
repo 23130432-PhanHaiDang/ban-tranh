@@ -84,6 +84,13 @@ export default function OrderReceivedPage() {
                         {/*    <span className="review-price">{order.totalAmount.toLocaleString('vi-VN')}đ</span>*/}
                         {/*</div>*/}
 
+                        {order.voucherCode && (
+                            <div className="review-row">
+                                <span><strong>Giảm giá ({order.voucherCode}):</strong></span>
+                                <span className="discount-text">-{(order.discountAmount ?? 0).toLocaleString('vi-VN')}đ</span>
+                            </div>
+                        )}
+
                         <div className="review-row">
                             <span><strong>Tổng cộng:</strong></span>
                             <span className="review-price">{order.totalAmount.toLocaleString('vi-VN')}đ</span>

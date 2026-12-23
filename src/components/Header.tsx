@@ -9,6 +9,8 @@ import { useFavorites } from '../hooks/useFavorites';
 import type { Painting } from '../types/painting';
 import { categories } from '../data/categories';
 import { normalizeText } from '../utils/text';
+import PromoMenu from './PromoMenu';
+import { formatPrice, getSalePrice } from '../utils/price';
 
 const navItems: { to: string; label: string; end?: boolean }[] = [
     { to: '/', label: 'Trang chủ', end: true },
@@ -217,7 +219,7 @@ export default function Header() {
                                             </span>
                                         </div>
                                         <span className="suggestion-price">
-                                            {item.price.toLocaleString('vi-VN')}đ
+                                            {formatPrice(getSalePrice(item))}
                                         </span>
                                     </li>
                                 ))
@@ -231,6 +233,8 @@ export default function Header() {
                 {/* Giỏ hàng + Tài khoản */}
                 <div className="header-actions">
 
+
+                    <PromoMenu />
 
                     {/* Giỏ hàng: chỉ icon + badge (ẩn khi giỏ trống) */}
                     <Link

@@ -14,6 +14,7 @@ import CheckoutPage from '../pages/CheckoutPage';
 import OrderReceivedPage from '../pages/OrderReceivedPage';
 import FavoritesPage from '../pages/FavoritesPage';
 import ContactPage from '../pages/ContactPage';
+import PromotionsPage from '../pages/PromotionsPage';
 
 export default function AppRouter() {
     return (
@@ -32,6 +33,7 @@ export default function AppRouter() {
             ))}
             <Route path="/tranh/:id" element={<PaintingsDetailPage />} />
             <Route path="/lien-he" element={<ContactPage />} />
+            <Route path="/khuyen-mai" element={<PromotionsPage />} />
 
             <Route path="/dang-nhap" element={<LoginPage />} />
             <Route path="/dang-ky" element={<RegisterPage />} />
