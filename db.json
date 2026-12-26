@@ -380,7 +380,7 @@
       "city": "Thanh Hóa",
       "email": "test3@gmail.com",
       "phone": "03636363636",
-      "address": "36 Thanh Hóa, Thanh Hóa, Việt Nam",
+      "address": "36 Thanh Hóa, Thanh Hóa",
       "note": "Quá tốt",
       "paymentMethod": "Chuyển khoản qua ngân hàng",
       "items": [
@@ -410,7 +410,7 @@
       "city": "Trà Vinh",
       "email": "test3@gmail.com",
       "phone": "0912224444",
-      "address": "90 Nguyễn Du, Trà Vinh, Việt Nam",
+      "address": "90 Nguyễn Du, Trà Vinh",
       "note": "Đẹp",
       "paymentMethod": "Thanh toán khi nhận hàng (COD)",
       "items": [

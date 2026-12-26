@@ -33,7 +33,7 @@ export default function CheckoutPage() {
 
     const [lastName, setLastName] = useState('');
     const [firstName, setFirstName] = useState('');
-    const [country, setCountry] = useState('Việt Nam');
+    // const [country, setCountry] = useState('Việt Nam');
     const [address, setAddress] = useState('');
     const [city, setCity] = useState('');
     const [phone, setPhone] = useState('');
@@ -113,14 +113,13 @@ export default function CheckoutPage() {
         }
 
         const fullName = `${lastName.trim()} ${firstName.trim()}`;
-        const fullAddress = `${address.trim()}, ${city.trim()}, ${country}`;
+        const fullAddress = `${address.trim()}, ${city.trim()}`;
 
         const newOrder: NewOrder = {
             userId: user.id,
             customerName: fullName,
             firstName: firstName.trim(),
             lastName: lastName.trim(),
-            country,
             city: city.trim(),
             email: email.trim(),
             phone: phone.trim(),
@@ -185,12 +184,12 @@ export default function CheckoutPage() {
                         </div>
                     </div>
 
-                    <div className="form-group">
-                        <label>Quốc gia/Khu vực <span className="req">*</span></label>
-                        <select value={country} onChange={(e) => setCountry(e.target.value)}>
-                            <option value="Việt Nam">Việt Nam</option>
-                        </select>
-                    </div>
+                    {/*<div className="form-group">*/}
+                    {/*    <label>Quốc gia/Khu vực <span className="req">*</span></label>*/}
+                    {/*    <select value={country} onChange={(e) => setCountry(e.target.value)}>*/}
+                    {/*        <option value="Việt Nam">Việt Nam</option>*/}
+                    {/*    </select>*/}
+                    {/*</div>*/}
 
                     <div className="form-group">
                         <label>Địa chỉ <span className="req">*</span></label>
